@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">USB Screensaver</string>
-    <string name="settings_title">USB Screensaver Settings</string>
+    <string name="app_name">Screensaver Gallery</string>
+    <string name="settings_title">Screensaver Gallery Settings</string>
     <string name="no_images">No images found on USB</string>
     <string name="interval_label">Slideshow Interval</string>
     <string name="interval_seconds">Slide interval: %d seconds</string>

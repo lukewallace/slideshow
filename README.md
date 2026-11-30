@@ -1,4 +1,4 @@
-# USB Screensaver for Android TV
+# Screensaver Gallery for Android TV
 
 Display photos from a USB drive or download Internal Gallery from Firebase for offline playback. Adjust the interval, transition and brightness with the TV remote.
 

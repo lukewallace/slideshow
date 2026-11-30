@@ -59,7 +59,7 @@ internal class AppUpdate(private val activity: MainActivity) {
                 activity.runOnUiThread {
                     if (activity.isChecking(this)) {
                         pendingFile = file
-                        activity.updatePrompt("Install USB Screensaver ${update.versionName} on this TV?", "Install") {
+                        activity.updatePrompt("Install ${activity.getString(R.string.app_name)} ${update.versionName} on this TV?", "Install") {
                             pendingFile = null
                             install(file)
                         }
@@ -155,7 +155,7 @@ internal class AppUpdate(private val activity: MainActivity) {
     private fun install(file: File) {
         try {
             if (Build.VERSION.SDK_INT >= 26 && !pm.canRequestPackageInstalls()) {
-                activity.updatePrompt("Allow USB Screensaver to install apps in TV settings. Then return and select Check for updates again.", "Open settings") {
+                activity.updatePrompt("Allow ${activity.getString(R.string.app_name)} to install apps in TV settings. Then return and select Check for updates again.", "Open settings") {
                     open(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + activity.packageName)))
                 }
                 file.delete()

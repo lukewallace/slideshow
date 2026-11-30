@@ -1,6 +1,6 @@
-# USB Screensaver for Android TV
+# Screensaver Gallery for Android TV
 
-User and publisher guide · Version 1.3.23 · 28 November 2026
+User and publisher guide · Version 1.3.25 · 30 November 2026
 
 Choose photos from a connected USB drive or download the publisher’s **Internal Gallery**. Both sources work with **Turn on Screensaver Now** and the TV’s automatic screensaver.
 
@@ -10,13 +10,13 @@ Choose photos from a connected USB drive or download the publisher’s **Interna
 
 1. Download **USB-Screensaver.apk** from the [latest official GitHub release](https://github.com/lukewallace/slideshow/releases/latest). Copy it to a USB drive and open it with the TV’s file manager. Choose **Install** and allow the file manager to install apps if Android asks.
 2. Open **Image Source**. For **USB** (the default), grant photo or storage access and keep the drive connected. The app scans accessible USB folders up to five levels deep. The pictures and APK can be in different folders.
-3. For **Internal Gallery**, connect the TV to the internet, choose **Internal Gallery**, and wait for the first download. Version 1.3.23 launched with 60 photos in a 40.6 MB download. The app saves the selection when the gallery is ready. Subsequent playback works offline with the USB drive removed.
-4. Select **Turn on Screensaver Now** to preview playback. For automatic playback, select **USB Screensaver** in Android TV’s system screensaver settings and choose an idle delay if your TV offers one.
+3. For **Internal Gallery**, connect the TV to the internet, choose **Internal Gallery**, and wait for the first download. The initial collection contains 60 photos in a 40.6 MB download. The app saves the selection when the gallery is ready. Subsequent playback works offline with the USB drive removed.
+4. Select **Turn on Screensaver Now** to preview playback. For automatic playback, select **Screensaver Gallery** in Android TV’s system screensaver settings and choose an idle delay if your TV offers one.
 
 ## Use the main menu
 
 - **Turn on Screensaver Now** starts the full-screen slideshow using the saved source, interval, transition and brightness.
-- **Slideshow Interval** sets the time per photo. Choose 10 or 30 seconds, or 1, 2, 3, 5, 10 or 30 minutes. The default is 10 seconds.
+- **Slideshow effects → Slideshow Interval** sets the time per photo. Choose 10 or 30 seconds, or 1, 2, 3, 5, 10 or 30 minutes. The default is 10 seconds.
 - **Slideshow effects → Brightness** adjusts the app menu and slideshow from 10% to 100% in 5-point steps. Focus the slider and press Left or Right. Each change saves immediately.
 - **Slideshow effects → Image Transition** offers **Crossfade** (the default, about 0.8 seconds) and **No Fade** for an immediate change.
 - **Image Source** switches between **USB** and **Internal Gallery**. A checkmark identifies the saved choice. Photos shuffle and loop during playback.
@@ -46,16 +46,16 @@ The bucket uses Standard storage in US-EAST1 on the Blaze billing plan. Anyone w
 ## Update the TV over the internet
 
 1. For the GitHub APK, open **Advanced settings → Check for updates** while online. The app checks the downloaded APK’s package, signing identity and Android version code.
-2. Select **Install** if a newer verified build is available. If Android asks for permission to install apps, grant it to USB Screensaver, return to the menu and check again.
-3. Confirm in Android’s installer. If the TV returns to its home screen, reopen USB Screensaver and check the version below “2026”. An ordinary update preserves your preferences.
+2. Select **Install** if a newer verified build is available. If Android asks for permission to install apps, grant it to Screensaver Gallery, return to the menu and check again.
+3. Confirm in Android’s installer. If the TV returns to its home screen, reopen Screensaver Gallery and check the version below “2026”. An ordinary update preserves your preferences.
 
 Early test-signed builds require a one-time uninstall and fresh installation to switch to production signing. Uninstalling resets preferences and removes locally downloaded gallery photos. USB photos stay on the drive.
 
 ## Publish a new version as the owner
 
-1. Review and commit the app changes. Keep the application ID `com.usbscreensaver`. Set the display version and increase `versionCode` in `app/build.gradle.kts`. Version 1.3.23 uses code 34.
+1. Review and commit the app changes. Keep the application ID `com.usbscreensaver`. Set the display version and increase `versionCode` in `app/build.gradle.kts`. Version 1.3.25 uses code 36.
 2. Build the standalone release APK with `gradle :app:assembleRelease`. Sign the zip-aligned APK using `release/Sign-AzureApk.ps1` and verify it using `release/Verify-Apk.ps1`. The existing non-exportable signing key is held by Azure Key Vault. [Signing instructions](https://github.com/lukewallace/slideshow/blob/main/release/AZURE.md)
-3. Push the matching source commit. Create a GitHub release targeting it with the version tag, such as `v1.3.23`. Attach the signed APK with the exact asset name **USB-Screensaver.apk** and publish as the latest stable release.
+3. Push the matching source commit. Create a GitHub release targeting it with the version tag, such as `v1.3.25`. Attach the signed APK with the exact asset name **USB-Screensaver.apk** and publish as the latest stable release.
 4. Download from the TV’s update address, compare its SHA-256 file hash with the signed local build and verify the production certificate. Then test **Check for updates** on a TV running the previous version. [TV update address](https://github.com/lukewallace/slideshow/releases/latest/download/USB-Screensaver.apk)
 
 The production certificate SHA-256 fingerprint is `68250a8bbced2cf24f169857de58328bf70f4e4d9003a585b1471b30699af3dc`. For a future Google Play submission, build the Play bundle with `gradle -PplayDistribution=true :app:bundleRelease`. That variant also uses Firebase for the gallery and directs app update checks to Google Play.
