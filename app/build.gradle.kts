@@ -16,8 +16,8 @@ android {
         applicationId = "com.usbscreensaver"
         minSdk = 21
         targetSdk = 34
-        versionCode = 37
-        versionName = "1.3.26"
+        versionCode = 38
+        versionName = "1.3.27"
         buildConfigField("String", "GALLERY_BUCKET", "\"slideshow-864f5.firebasestorage.app\"")
         buildConfigField("boolean", "PLAY_DISTRIBUTION", playDistribution.toString())
 

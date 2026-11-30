@@ -1,0 +1,4 @@
+<resources>
+    <item type="mipmap" name="ic_launcher">@mipmap/tv_launcher</item>
+    <item type="drawable" name="dream_preview">@mipmap/tv_banner</item>
+</resources>
