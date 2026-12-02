@@ -135,17 +135,17 @@ class MainActivity : Activity() {
 
         findViewById<Button>(R.id.effectButton).setOnClickListener {
             openPanel(it as Button, R.string.effect_label)
-            addBrightnessControls()
+            option(getString(R.string.interval_label)) { button ->
+                showChoices(button, R.array.interval_options, intervals.indexOf(intervalSeconds(prefs))) { index ->
+                    prefs.edit().putInt(KEY_INTERVAL, intervals[index]).apply()
+                }
+            }.requestFocus()
             option(getString(R.string.photo_transition)) { button ->
                 showChoices(button, R.array.effect_options, if (crossfadeEnabled(prefs)) 0 else 1) { index ->
                     prefs.edit().putBoolean(KEY_CROSSFADE, index == 0).apply()
                 }
             }
-            option(getString(R.string.interval_label)) { button ->
-                showChoices(button, R.array.interval_options, intervals.indexOf(intervalSeconds(prefs))) { index ->
-                    prefs.edit().putInt(KEY_INTERVAL, intervals[index]).apply()
-                }
-            }
+            addBrightnessControls()
         }
         if (savedInstanceState?.getBoolean("focus_language") == true) {
             restoringLanguageFocus = true
@@ -347,7 +347,6 @@ class MainActivity : Activity() {
             override fun onStartTrackingTouch(bar: SeekBar) {}
             override fun onStopTrackingTouch(bar: SeekBar) {}
         })
-        slider.requestFocus()
     }
 
     private fun showChoices(button: Button, options: Int, selected: Int, save: (Int) -> Unit) {

@@ -5,7 +5,7 @@
     <string name="no_images">No se encontraron imágenes en el USB</string>
     <string name="interval_label">Intervalo entre imágenes</string>
     <string name="designer_credit">Diseñado por Lukasz Walaszczyk\n2026\nVersión %1$s</string>
-    <string name="effect_label">Efectos de presentación</string>
+    <string name="effect_label">Efectos</string>
     <string name="photo_transition">Transición entre imágenes</string>
     <string name="start_slideshow">Iniciar salvapantallas</string>
     <string name="check_updates">Buscar actualizaciones</string>

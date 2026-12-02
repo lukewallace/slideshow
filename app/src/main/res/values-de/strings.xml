@@ -5,7 +5,7 @@
     <string name="no_images">Keine Bilder auf dem USB-Gerät gefunden</string>
     <string name="interval_label">Bildwechselintervall</string>
     <string name="designer_credit">Design von Lukasz Walaszczyk\n2026\nVersion %1$s</string>
-    <string name="effect_label">Diashow-Effekte</string>
+    <string name="effect_label">Effekte</string>
     <string name="photo_transition">Bildübergang</string>
     <string name="start_slideshow">Bildschirmschoner starten</string>
     <string name="check_updates">Nach Updates suchen</string>

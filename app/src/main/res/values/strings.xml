@@ -16,7 +16,7 @@
     <string name="no_images">No images found on USB</string>
     <string name="interval_label">Slideshow Interval</string>
     <string name="designer_credit">Designed by Lukasz Walaszczyk\n2026\nVersion %1$s</string>
-    <string name="effect_label">Slideshow effects</string>
+    <string name="effect_label">Effects</string>
     <string name="photo_transition">Image Transition</string>
     <string name="start_slideshow">Turn on Screensaver Now</string>
     <string name="check_updates">Check for updates</string>
