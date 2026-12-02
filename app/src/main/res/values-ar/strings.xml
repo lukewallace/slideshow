@@ -53,4 +53,6 @@
     <string name="download_gallery_question">هل تريد تنزيل صور المعرض؟</string>
     <string name="answer_yes">نعم</string>
     <string name="answer_no">لا</string>
+    <string name="uninstall">إلغاء التثبيت</string>
+    <string name="uninstall_unavailable">لإلغاء تثبيت هذا التطبيق، افتح التطبيقات في إعدادات التلفزيون.</string>
 </resources>

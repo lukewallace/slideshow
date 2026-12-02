@@ -53,4 +53,6 @@
     <string name="download_gallery_question">Vuoi scaricare le immagini della galleria?</string>
     <string name="answer_yes">Sì</string>
     <string name="answer_no">No</string>
+    <string name="uninstall">Disinstalla</string>
+    <string name="uninstall_unavailable">Per disinstallare questa app, apri App nelle impostazioni della TV.</string>
 </resources>

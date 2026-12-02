@@ -53,4 +53,6 @@
     <string name="download_gallery_question">Möchtest du die Galeriebilder herunterladen?</string>
     <string name="answer_yes">Ja</string>
     <string name="answer_no">Nein</string>
+    <string name="uninstall">Deinstallieren</string>
+    <string name="uninstall_unavailable">Öffne in den TV-Einstellungen den Bereich Apps, um diese App zu deinstallieren.</string>
 </resources>

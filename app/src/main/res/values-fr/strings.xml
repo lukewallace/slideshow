@@ -53,4 +53,6 @@
     <string name="download_gallery_question">Voulez-vous télécharger les images de la galerie ?</string>
     <string name="answer_yes">Oui</string>
     <string name="answer_no">Non</string>
+    <string name="uninstall">Désinstaller</string>
+    <string name="uninstall_unavailable">Pour désinstaller cette application, ouvrez Applications dans les paramètres du téléviseur.</string>
 </resources>

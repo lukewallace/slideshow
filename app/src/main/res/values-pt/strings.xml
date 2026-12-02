@@ -53,4 +53,6 @@
     <string name="download_gallery_question">Deseja transferir as imagens da galeria?</string>
     <string name="answer_yes">Sim</string>
     <string name="answer_no">Não</string>
+    <string name="uninstall">Desinstalar</string>
+    <string name="uninstall_unavailable">Para desinstalar esta aplicação, abra Aplicações nas definições do televisor.</string>
 </resources>

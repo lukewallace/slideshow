@@ -117,6 +117,16 @@ class MainActivity : Activity() {
                     }
                 }
             }
+            option(getString(R.string.uninstall)) {
+                val uri = android.net.Uri.fromParts("package", packageName, null)
+                try {
+                    startActivity(android.content.Intent(android.content.Intent.ACTION_DELETE, uri))
+                } catch (_: android.content.ActivityNotFoundException) {
+                    updatePrompt(getString(R.string.uninstall_unavailable))
+                } catch (_: SecurityException) {
+                    updatePrompt(getString(R.string.action_blocked))
+                }
+            }
             if (restoringLanguageFocus) {
                 restoringLanguageFocus = false
                 language.requestFocus()
