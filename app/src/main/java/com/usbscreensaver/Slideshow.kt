@@ -19,7 +19,6 @@ internal class Slideshow(root: FrameLayout) {
     private val handler = Handler(Looper.getMainLooper())
     private var images: List<() -> java.io.InputStream> = emptyList()
     private var currentIndex = 0
-    private var session = 0
 
     private val slideRunnable = object : Runnable {
         override fun run() {
@@ -31,31 +30,19 @@ internal class Slideshow(root: FrameLayout) {
         val brightness = SlideBrightness.read(prefs)
         SlideBrightness.applyTo(imageView, brightness)
         SlideBrightness.applyTo(incoming, brightness)
-        val currentSession = ++session
         val internal = MainActivity.usesInternalGallery(imageView.context)
         loadImages(internal)
         startSlideshow()
-        if (internal) {
-            if (images.isEmpty()) {
-                noImagesLabel.text = AppLanguage.wrap(imageView.context).getString(R.string.gallery_loading)
-            }
-            FirebaseGallery.refresh(imageView.context) {
-                handler.post {
-                    if (session == currentSession && images.isEmpty()) {
-                        loadImages(internal)
-                        startSlideshow()
-                    }
-                }
-            }
-        }
+        // A system-started dream must never initiate the first gallery download.
+        if (internal && images.isNotEmpty()) FirebaseGallery.refresh(imageView.context)
     }
 
     fun stop() {
-        session++
         handler.removeCallbacks(slideRunnable)
         clearTransition()
         imageView.setImageDrawable(null)
     }
+
     private fun loadImages(internal: Boolean) {
         images = if (internal) galleryPhotos(imageView.context) else {
             getUSBStoragePaths().flatMap { dir ->

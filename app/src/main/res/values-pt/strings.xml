@@ -50,4 +50,7 @@
         <item>10 minutos</item>
         <item>30 minutos</item>
     </string-array>
+    <string name="download_gallery_question">Deseja transferir as imagens da galeria?</string>
+    <string name="answer_yes">Sim</string>
+    <string name="answer_no">Não</string>
 </resources>

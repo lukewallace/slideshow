@@ -1,5 +1,6 @@
 package com.usbscreensaver
 
+import android.app.AlertDialog
 import android.app.Activity
 import android.os.Bundle
 import android.view.KeyEvent
@@ -19,6 +20,10 @@ class MainActivity : Activity() {
         super.attachBaseContext(AppLanguage.wrap(base))
     }
 
+    private var downloadPrompt: AlertDialog? = null
+    private var startAfterDownload = false
+    private var playbackPending = false
+    private var resumed = false
     private var restoringLanguageFocus = false
     private lateinit var panel: ScrollView
     private lateinit var content: LinearLayout
@@ -33,6 +38,9 @@ class MainActivity : Activity() {
         const val KEY_INTERVAL = "slide_interval"
         const val KEY_CROSSFADE = "crossfade_enabled"
         fun crossfadeEnabled(prefs: SharedPreferences) = prefs.getBoolean(KEY_CROSSFADE, true)
+        private const val KEY_DOWNLOAD_ACCEPTED = "gallery_download_accepted"
+        private const val USB_SELECTION_PERMISSION = 1
+        private const val USB_PLAYBACK_PERMISSION = 2
         const val KEY_GALLERY = "internal_gallery"
         fun usesInternalGallery(context: Context): Boolean {
             val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -62,7 +70,12 @@ class MainActivity : Activity() {
         findViewById<TextView>(R.id.designerCredit).text = getString(R.string.designer_credit, versionName)
         findViewById<Button>(R.id.startSlideshow).setOnClickListener {
             closePanel()
-            startActivity(android.content.Intent(this, SlideshowActivity::class.java))
+            when {
+                !usesInternalGallery(this) -> startUsbPlayback()
+                FirebaseGallery.photos(this).isNotEmpty() -> startPlayback()
+                prefs.getBoolean(KEY_DOWNLOAD_ACCEPTED, false) -> downloadForPlayback()
+                else -> askToDownload()
+            }
         }
 
         applyMenuBrightness(SlideBrightness.read(prefs))
@@ -128,20 +141,63 @@ class MainActivity : Activity() {
             restoringLanguageFocus = true
             findViewById<Button>(R.id.advancedSettings).performClick()
         }
-        if (usesInternalGallery(this)) {
-            if (opener == null && FirebaseGallery.photos(this).isEmpty()) {
-                openPanel(findViewById(R.id.imageSource), R.string.image_source)
-                downloadGallery()
-            }
-        } else if (savedInstanceState == null) {
-            requestUsbPermission()
+        usesInternalGallery(this) // Record the install default before a future app update.
+        playbackPending = savedInstanceState?.getBoolean("playback_pending") == true
+        when {
+            savedInstanceState?.getBoolean("download_for_playback") == true -> downloadForPlayback()
+            savedInstanceState?.getBoolean("download_prompt") == true -> askToDownload()
         }
+    }
+
+    private fun askToDownload() {
+        downloadPrompt = AlertDialog.Builder(this)
+            .setMessage(R.string.download_gallery_question)
+            .setPositiveButton(R.string.answer_yes) { _, _ ->
+                prefs.edit().putBoolean(KEY_DOWNLOAD_ACCEPTED, true).apply()
+                downloadForPlayback()
+            }
+            .setNegativeButton(R.string.answer_no) { _, _ ->
+                prefs.edit().putBoolean(KEY_GALLERY, false).apply()
+                startUsbPlayback()
+            }
+            .show()
+    }
+
+    private fun startUsbPlayback() {
+        if (!requestUsbPermission(USB_PLAYBACK_PERMISSION)) startPlayback()
+    }
+
+    private fun startPlayback() {
+        playbackPending = true
+        if (resumed) {
+            playbackPending = false
+            startActivity(android.content.Intent(this, SlideshowActivity::class.java))
+        }
+    }
+
+    override fun onPostResume() {
+        super.onPostResume()
+        resumed = true
+        if (playbackPending) startPlayback()
+    }
+
+    override fun onPause() {
+        resumed = false
+        super.onPause()
+    }
+
+    private fun downloadForPlayback() {
+        openPanel(findViewById(R.id.startSlideshow), R.string.start_slideshow)
+        startAfterDownload = true
+        downloadGallery()
     }
 
     private fun downloadGallery() {
         val request = GalleryRequest(this) {
+            val play = startAfterDownload
             prefs.edit().putBoolean(KEY_GALLERY, true).apply()
             closePanel()
+            if (play) startPlayback()
         }
         galleryRequest = request
         request.start()
@@ -149,16 +205,27 @@ class MainActivity : Activity() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
+        outState.putBoolean("download_for_playback", startAfterDownload)
+        outState.putBoolean("download_prompt", downloadPrompt?.isShowing == true)
+        outState.putBoolean("playback_pending", playbackPending)
         outState.putBoolean("focus_language", restoringLanguageFocus)
     }
 
-    private fun requestUsbPermission() {
+    private fun requestUsbPermission(requestCode: Int = USB_SELECTION_PERMISSION): Boolean {
         if (android.os.Build.VERSION.SDK_INT >= 23) {
             val permission = if (android.os.Build.VERSION.SDK_INT >= 33)
                 android.Manifest.permission.READ_MEDIA_IMAGES else android.Manifest.permission.READ_EXTERNAL_STORAGE
-            if (checkSelfPermission(permission) != android.content.pm.PackageManager.PERMISSION_GRANTED)
-                requestPermissions(arrayOf(permission), 1)
+            if (checkSelfPermission(permission) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(arrayOf(permission), requestCode)
+                return true
+            }
         }
+        return false
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == USB_PLAYBACK_PERMISSION && grantResults.isNotEmpty()) startPlayback()
     }
 
     private fun applyMenuBrightness(percent: Int) {
@@ -184,6 +251,7 @@ class MainActivity : Activity() {
     internal fun closePanel() {
         val button = opener ?: return
         opener = null
+        startAfterDownload = false
         returnToParent = null
         galleryRequest?.close()
         galleryRequest = null
@@ -217,6 +285,7 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
+        downloadPrompt?.dismiss()
         galleryRequest?.close()
         galleryRequest = null
         updater?.dismiss()

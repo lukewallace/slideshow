@@ -50,4 +50,7 @@
         <item>١٠ دقائق</item>
         <item>٣٠ دقيقة</item>
     </string-array>
+    <string name="download_gallery_question">هل تريد تنزيل صور المعرض؟</string>
+    <string name="answer_yes">نعم</string>
+    <string name="answer_no">لا</string>
 </resources>
