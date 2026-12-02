@@ -30,7 +30,10 @@ internal object FirebaseGallery {
         worker.execute {
             val state = prefs(app)
             val now = System.currentTimeMillis()
-            if (!force && now - state.getLong("checked", 0) in 0 until DAY) return@execute
+            if (!force && now - state.getLong("checked", 0) in 0 until DAY && photos(app).isNotEmpty()) {
+                done(true)
+                return@execute
+            }
             val success = try {
                 sync(app)
                 true
@@ -112,7 +115,7 @@ internal class GalleryRequest(private val activity: MainActivity, private val re
             return
         }
         activity.updatePrompt(activity.getString(R.string.gallery_loading))
-        FirebaseGallery.refresh(activity, true) { success ->
+        FirebaseGallery.refresh(activity) { success ->
             activity.runOnUiThread {
                 if (!closed) {
                     if (success) ready()

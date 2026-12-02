@@ -19,6 +19,7 @@ internal class Slideshow(root: FrameLayout) {
     private val handler = Handler(Looper.getMainLooper())
     private var images: List<() -> java.io.InputStream> = emptyList()
     private var currentIndex = 0
+    private var session = 0
 
     private val slideRunnable = object : Runnable {
         override fun run() {
@@ -30,18 +31,32 @@ internal class Slideshow(root: FrameLayout) {
         val brightness = SlideBrightness.read(prefs)
         SlideBrightness.applyTo(imageView, brightness)
         SlideBrightness.applyTo(incoming, brightness)
-        if (prefs.getBoolean(MainActivity.KEY_GALLERY, false)) FirebaseGallery.refresh(imageView.context)
-        loadImages()
+        val currentSession = ++session
+        val internal = MainActivity.usesInternalGallery(imageView.context)
+        loadImages(internal)
         startSlideshow()
+        if (internal) {
+            if (images.isEmpty()) {
+                noImagesLabel.text = AppLanguage.wrap(imageView.context).getString(R.string.gallery_loading)
+            }
+            FirebaseGallery.refresh(imageView.context) {
+                handler.post {
+                    if (session == currentSession && images.isEmpty()) {
+                        loadImages(internal)
+                        startSlideshow()
+                    }
+                }
+            }
+        }
     }
 
     fun stop() {
+        session++
         handler.removeCallbacks(slideRunnable)
         clearTransition()
         imageView.setImageDrawable(null)
     }
-    private fun loadImages() {
-        val internal = prefs.getBoolean(MainActivity.KEY_GALLERY, false)
+    private fun loadImages(internal: Boolean) {
         images = if (internal) galleryPhotos(imageView.context) else {
             getUSBStoragePaths().flatMap { dir ->
                 dir.walkTopDown().maxDepth(5).filter { it.isFile && isPhoto(it.name) }

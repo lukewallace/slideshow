@@ -10,6 +10,7 @@ import android.widget.Button
 import android.widget.SeekBar
 import android.view.View
 import android.widget.TextView
+import android.content.Context
 import android.content.SharedPreferences
 import kotlin.math.abs
 
@@ -33,6 +34,16 @@ class MainActivity : Activity() {
         const val KEY_CROSSFADE = "crossfade_enabled"
         fun crossfadeEnabled(prefs: SharedPreferences) = prefs.getBoolean(KEY_CROSSFADE, true)
         const val KEY_GALLERY = "internal_gallery"
+        fun usesInternalGallery(context: Context): Boolean {
+            val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            if (prefs.contains(KEY_GALLERY)) return prefs.getBoolean(KEY_GALLERY, false)
+            // Older versions used USB without recording a preference until a source was chosen.
+            val app = context.packageManager.getPackageInfo(context.packageName, 0)
+            val freshInstall = app.firstInstallTime == app.lastUpdateTime
+            prefs.edit().putBoolean(KEY_GALLERY, freshInstall).apply()
+            return freshInstall
+        }
+
         const val KEY_SHUFFLE = "shuffle_enabled"
         private val intervals = listOf(10, 30, 60, 120, 180, 300, 600, 1800)
 
@@ -57,18 +68,13 @@ class MainActivity : Activity() {
         applyMenuBrightness(SlideBrightness.read(prefs))
         findViewById<Button>(R.id.imageSource).setOnClickListener {
             openPanel(it as Button, R.string.image_source)
-            addChoices(R.array.image_sources, if (prefs.getBoolean(KEY_GALLERY, false)) 1 else 0) { index ->
+            addChoices(R.array.image_sources, if (usesInternalGallery(this)) 1 else 0) { index ->
                 if (index == 0) {
                     prefs.edit().putBoolean(KEY_GALLERY, false).apply()
                     closePanel()
                     requestUsbPermission()
                 } else {
-                    val request = GalleryRequest(this) {
-                        prefs.edit().putBoolean(KEY_GALLERY, true).apply()
-                        closePanel()
-                    }
-                    galleryRequest = request
-                    request.start()
+                    downloadGallery()
                 }
             }
         }
@@ -122,7 +128,23 @@ class MainActivity : Activity() {
             restoringLanguageFocus = true
             findViewById<Button>(R.id.advancedSettings).performClick()
         }
-        if (savedInstanceState == null && !prefs.getBoolean(KEY_GALLERY, false)) requestUsbPermission()
+        if (usesInternalGallery(this)) {
+            if (opener == null && FirebaseGallery.photos(this).isEmpty()) {
+                openPanel(findViewById(R.id.imageSource), R.string.image_source)
+                downloadGallery()
+            }
+        } else if (savedInstanceState == null) {
+            requestUsbPermission()
+        }
+    }
+
+    private fun downloadGallery() {
+        val request = GalleryRequest(this) {
+            prefs.edit().putBoolean(KEY_GALLERY, true).apply()
+            closePanel()
+        }
+        galleryRequest = request
+        request.start()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
