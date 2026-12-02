@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">Langue</string>
+    <string name="settings_title">Paramètres de Screensaver Gallery</string>
+    <string name="no_images">Aucune image trouvée sur le support USB</string>
+    <string name="interval_label">Intervalle entre les images</string>
+    <string name="designer_credit">Conçu par Lukasz Walaszczyk\n2026\nVersion %1$s</string>
+    <string name="effect_label">Effets du diaporama</string>
+    <string name="photo_transition">Transition entre les images</string>
+    <string name="start_slideshow">Lancer l’économiseur d’écran</string>
+    <string name="check_updates">Rechercher des mises à jour</string>
+    <string name="advanced_settings">Paramètres avancés</string>
+    <string name="cancel">Annuler</string>
+    <string name="brightness_value">Luminosité · %1$d%%</string>
+    <string name="checking_updates">Recherche de mises à jour…</string>
+    <string name="image_source">Source des images</string>
+    <string name="gallery_empty">La galerie interne est vide ou indisponible. Ouvrez Source des images pour choisir une source.</string>
+    <string name="gallery_loading">Téléchargement de la galerie interne…</string>
+    <string name="gallery_failed">Galerie indisponible. Vérifiez la connexion Internet et réessayez.</string>
+    <string name="retry">Réessayer</string>
+    <string name="play_updates">Ouvrez Google Play pour rechercher des mises à jour.</string>
+    <string name="no_release">Aucune mise à jour publiée n’est disponible.</string>
+    <string name="invalid_release">Cette version ne contient pas de mise à jour valide pour cette application.</string>
+    <string name="latest">Vous disposez déjà de la dernière version.</string>
+    <string name="cert_unreadable">Le téléviseur ne peut pas lire le certificat de signature. L’installation a été interrompue.</string>
+    <string name="cert_mismatch">Le certificat de signature ne correspond pas à celui de la version officielle. L’installation a été interrompue.</string>
+    <string name="install_prompt">Installer %1$s %2$s sur ce téléviseur ?</string>
+    <string name="install">Installer</string>
+    <string name="check_failed">Recherche de mises à jour impossible. Vérifiez la connexion Internet et réessayez.</string>
+    <string name="allow_install">Dans les paramètres du téléviseur, autorisez %1$s à installer des applications. Revenez et sélectionnez Rechercher des mises à jour.</string>
+    <string name="open_settings">Ouvrir les paramètres</string>
+    <string name="install_blocked">Les paramètres de sécurité du téléviseur empêchent l’installation de l’application.</string>
+    <string name="no_handler">Ce téléviseur ne prend pas en charge cette action. Vous pouvez installer l’APK officiel par USB.</string>
+    <string name="action_blocked">Les paramètres de sécurité du téléviseur empêchent cette action.</string>
+    <string-array name="effect_options">
+        <item>Fondu enchaîné</item>
+        <item>Sans fondu</item>
+    </string-array>
+    <string-array name="image_sources">
+        <item>USB</item>
+        <item>Galerie interne</item>
+    </string-array>
+    <string-array name="interval_options">
+        <item>10 secondes</item>
+        <item>30 secondes</item>
+        <item>1 minute</item>
+        <item>2 minutes</item>
+        <item>3 minutes</item>
+        <item>5 minutes</item>
+        <item>10 minutes</item>
+        <item>30 minutes</item>
+    </string-array>
+</resources>

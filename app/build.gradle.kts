@@ -6,6 +6,8 @@ plugins {
 val playDistribution = providers.gradleProperty("playDistribution").orNull == "true"
 
 android {
+    // All picker languages must be available offline on every Play installation.
+    bundle.language.enableSplit = false
     buildFeatures { buildConfig = true }
     sourceSets["release"].manifest.srcFile(if (playDistribution) "src/play/AndroidManifest.xml" else "src/direct/AndroidManifest.xml")
     sourceSets["debug"].manifest.srcFile(if (playDistribution) "src/play/AndroidManifest.xml" else "src/direct/AndroidManifest.xml")
@@ -16,8 +18,8 @@ android {
         applicationId = "com.usbscreensaver"
         minSdk = 21
         targetSdk = 34
-        versionCode = 38
-        versionName = "1.3.27"
+        versionCode = 39
+        versionName = "1.3.28"
         buildConfigField("String", "GALLERY_BUCKET", "\"slideshow-864f5.firebasestorage.app\"")
         buildConfigField("boolean", "PLAY_DISTRIBUTION", playDistribution.toString())
 

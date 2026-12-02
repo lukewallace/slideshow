@@ -48,7 +48,9 @@ internal class Slideshow(root: FrameLayout) {
                     .map { file -> { file.inputStream() } }.toList()
             }
         }
-        noImagesLabel.setText(if (internal) R.string.gallery_empty else R.string.no_images)
+        noImagesLabel.text = AppLanguage.wrap(noImagesLabel.context).getString(
+            if (internal) R.string.gallery_empty else R.string.no_images
+        )
         if (prefs.getBoolean(MainActivity.KEY_SHUFFLE, true)) {
             images = images.shuffled()
         }

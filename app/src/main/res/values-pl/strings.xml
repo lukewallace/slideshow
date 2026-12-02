@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">Język</string>
+    <string name="settings_title">Ustawienia Screensaver Gallery</string>
+    <string name="no_images">Nie znaleziono zdjęć na nośniku USB</string>
+    <string name="interval_label">Czas wyświetlania zdjęcia</string>
+    <string name="designer_credit">Projekt: Lukasz Walaszczyk\n2026\nWersja %1$s</string>
+    <string name="effect_label">Efekty pokazu slajdów</string>
+    <string name="photo_transition">Przejście między zdjęciami</string>
+    <string name="start_slideshow">Uruchom wygaszacz ekranu</string>
+    <string name="check_updates">Sprawdź aktualizacje</string>
+    <string name="advanced_settings">Ustawienia zaawansowane</string>
+    <string name="cancel">Anuluj</string>
+    <string name="brightness_value">Jasność · %1$d%%</string>
+    <string name="checking_updates">Sprawdzanie aktualizacji…</string>
+    <string name="image_source">Źródło zdjęć</string>
+    <string name="gallery_empty">Galeria wewnętrzna jest pusta lub niedostępna. Otwórz Źródło zdjęć i wybierz źródło.</string>
+    <string name="gallery_loading">Pobieranie galerii wewnętrznej…</string>
+    <string name="gallery_failed">Galeria jest niedostępna. Sprawdź połączenie z internetem i spróbuj ponownie.</string>
+    <string name="retry">Spróbuj ponownie</string>
+    <string name="play_updates">Otwórz Google Play, aby sprawdzić aktualizacje.</string>
+    <string name="no_release">Nie ma jeszcze opublikowanej aktualizacji.</string>
+    <string name="invalid_release">To wydanie nie zawiera prawidłowej aktualizacji aplikacji.</string>
+    <string name="latest">Masz już najnowszą wersję.</string>
+    <string name="cert_unreadable">Telewizor nie może odczytać certyfikatu podpisu. Instalacja została zatrzymana.</string>
+    <string name="cert_mismatch">Certyfikat podpisu różni się od certyfikatu oficjalnej wersji. Instalacja została zatrzymana.</string>
+    <string name="install_prompt">Zainstalować %1$s %2$s na tym telewizorze?</string>
+    <string name="install">Zainstaluj</string>
+    <string name="check_failed">Nie udało się sprawdzić aktualizacji. Sprawdź połączenie z internetem i spróbuj ponownie.</string>
+    <string name="allow_install">W ustawieniach telewizora zezwól aplikacji %1$s na instalowanie aplikacji. Wróć i wybierz Sprawdź aktualizacje.</string>
+    <string name="open_settings">Otwórz ustawienia</string>
+    <string name="install_blocked">Ustawienia zabezpieczeń telewizora blokują instalację aplikacji.</string>
+    <string name="no_handler">Telewizor nie obsługuje tej czynności. Oficjalny plik APK można zainstalować z nośnika USB.</string>
+    <string name="action_blocked">Ustawienia zabezpieczeń telewizora blokują tę czynność.</string>
+    <string-array name="effect_options">
+        <item>Przenikanie</item>
+        <item>Bez przenikania</item>
+    </string-array>
+    <string-array name="image_sources">
+        <item>USB</item>
+        <item>Galeria wewnętrzna</item>
+    </string-array>
+    <string-array name="interval_options">
+        <item>10 sekund</item>
+        <item>30 sekund</item>
+        <item>1 minuta</item>
+        <item>2 minuty</item>
+        <item>3 minuty</item>
+        <item>5 minut</item>
+        <item>10 minut</item>
+        <item>30 minut</item>
+    </string-array>
+</resources>

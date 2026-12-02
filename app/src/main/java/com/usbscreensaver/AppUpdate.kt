@@ -32,18 +32,18 @@ internal class AppUpdate(private val activity: MainActivity) {
                 directory.listFiles()?.filter { it.lastModified() < System.currentTimeMillis() - 86400000L }
                     ?.forEach { it.delete() }
                 if (!download(file)) {
-                    throw UpdateMessage("There is no published update available.")
+                    throw UpdateMessage(activity.getString(R.string.no_release))
                 }
                 val flags = if (Build.VERSION.SDK_INT >= 28) PackageManager.GET_SIGNING_CERTIFICATES
                             else PackageManager.GET_SIGNATURES
                 val installed = pm.getPackageInfo(activity.packageName, flags)
                 val update = pm.getPackageArchiveInfo(file.path, flags)
                 if (update == null || update.packageName != installed.packageName)
-                    throw UpdateMessage("The release does not contain a valid update for this app.")
+                    throw UpdateMessage(activity.getString(R.string.invalid_release))
                 // Identical APKs need no installation, even if the TV omits archive signing metadata.
                 if (version(update) == version(installed) &&
                     digest(file).contentEquals(digest(File(activity.applicationInfo.sourceDir))))
-                    throw UpdateMessage("You already have the latest available version.")
+                    throw UpdateMessage(activity.getString(R.string.latest))
                 val current = fingerprints(installed) {
                     pm.getPackageInfo(activity.packageName, PackageManager.GET_SIGNATURES)
                 }
@@ -51,15 +51,15 @@ internal class AppUpdate(private val activity: MainActivity) {
                     pm.getPackageArchiveInfo(file.path, PackageManager.GET_SIGNATURES)
                 }
                 if (current.isEmpty() || incoming.isEmpty())
-                    throw UpdateMessage("This TV could not read the signing certificate. Installation was stopped.")
+                    throw UpdateMessage(activity.getString(R.string.cert_unreadable))
                 if (current != incoming || current != setOf(PRODUCTION_SIGNER))
-                    throw UpdateMessage("The signing certificate does not match the production release. Installation was stopped.")
+                    throw UpdateMessage(activity.getString(R.string.cert_mismatch))
                 if (version(update) <= version(installed))
-                    throw UpdateMessage("You already have the latest available version.")
+                    throw UpdateMessage(activity.getString(R.string.latest))
                 activity.runOnUiThread {
                     if (activity.isChecking(this)) {
                         pendingFile = file
-                        activity.updatePrompt("Install ${activity.getString(R.string.app_name)} ${update.versionName} on this TV?", "Install") {
+                        activity.updatePrompt(activity.getString(R.string.install_prompt, activity.getString(R.string.app_name), update.versionName), activity.getString(R.string.install)) {
                             pendingFile = null
                             install(file)
                         }
@@ -68,7 +68,7 @@ internal class AppUpdate(private val activity: MainActivity) {
             } catch (e: Exception) {
                 file.delete()
                 show { message(if (e is UpdateMessage) e.message.orEmpty()
-                               else "Could not check for updates. Check your internet connection and try again.") }
+                               else activity.getString(R.string.check_failed)) }
             }
         }.start()
     }
@@ -155,7 +155,7 @@ internal class AppUpdate(private val activity: MainActivity) {
     private fun install(file: File) {
         try {
             if (Build.VERSION.SDK_INT >= 26 && !pm.canRequestPackageInstalls()) {
-                activity.updatePrompt("Allow ${activity.getString(R.string.app_name)} to install apps in TV settings. Then return and select Check for updates again.", "Open settings") {
+                activity.updatePrompt(activity.getString(R.string.allow_install, activity.getString(R.string.app_name)), activity.getString(R.string.open_settings)) {
                     open(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + activity.packageName)))
                 }
                 file.delete()
@@ -166,7 +166,7 @@ internal class AppUpdate(private val activity: MainActivity) {
             open(Intent(Intent.ACTION_VIEW).setDataAndType(uri, UpdateProvider.APK_TYPE)
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
         } catch (_: SecurityException) {
-            message("This TV’s security settings prevent app installation.")
+            message(activity.getString(R.string.install_blocked))
         }
     }
 
@@ -175,9 +175,9 @@ internal class AppUpdate(private val activity: MainActivity) {
             activity.startActivity(intent)
             activity.closePanel()
         } catch (_: ActivityNotFoundException) {
-            message("This TV has no handler for this action. You can install the official APK by USB.")
+            message(activity.getString(R.string.no_handler))
         } catch (_: SecurityException) {
-            message("This TV’s security settings prevent this action.")
+            message(activity.getString(R.string.action_blocked))
         }
     }
 }

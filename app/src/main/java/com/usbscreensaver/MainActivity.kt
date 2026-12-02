@@ -14,10 +14,15 @@ import android.content.SharedPreferences
 import kotlin.math.abs
 
 class MainActivity : Activity() {
+    override fun attachBaseContext(base: android.content.Context) {
+        super.attachBaseContext(AppLanguage.wrap(base))
+    }
+
+    private var restoringLanguageFocus = false
     private lateinit var panel: ScrollView
     private lateinit var content: LinearLayout
     private var opener: Button? = null
-    private var returnToEffects: (() -> Unit)? = null
+    private var returnToParent: (() -> Unit)? = null
     private var galleryRequest: GalleryRequest? = null
     private var updater: AppUpdate? = null
     private val prefs by lazy { getSharedPreferences(PREFS_NAME, MODE_PRIVATE) }
@@ -75,7 +80,7 @@ class MainActivity : Activity() {
                     val store = android.content.Intent(android.content.Intent.ACTION_VIEW,
                         android.net.Uri.parse("market://details?id=" + packageName)).setPackage("com.android.vending")
                     try { startActivity(store); closePanel() }
-                    catch (_: android.content.ActivityNotFoundException) { updatePrompt("Open Google Play to check for updates.") }
+                    catch (_: android.content.ActivityNotFoundException) { updatePrompt(getString(R.string.play_updates)) }
                     return@option
                 }
                 val check = AppUpdate(this)
@@ -83,23 +88,46 @@ class MainActivity : Activity() {
                 updatePrompt(getString(R.string.checking_updates))
                 check.check()
             }.requestFocus()
+            val language = option(getString(R.string.language)) { button ->
+                val selected = AppLanguage.selected(this)
+                showChoices(button, R.array.language_names, selected) { index ->
+                    if (index != selected) {
+                        prefs.edit().putString(AppLanguage.KEY, AppLanguage.tags[index]).apply()
+                        restoringLanguageFocus = true
+                        recreate()
+                    }
+                }
+            }
+            if (restoringLanguageFocus) {
+                restoringLanguageFocus = false
+                language.requestFocus()
+            }
         }
 
         findViewById<Button>(R.id.effectButton).setOnClickListener {
             openPanel(it as Button, R.string.effect_label)
             addBrightnessControls()
             option(getString(R.string.photo_transition)) { button ->
-                showEffectChoices(button, R.array.effect_options, if (crossfadeEnabled(prefs)) 0 else 1) { index ->
+                showChoices(button, R.array.effect_options, if (crossfadeEnabled(prefs)) 0 else 1) { index ->
                     prefs.edit().putBoolean(KEY_CROSSFADE, index == 0).apply()
                 }
             }
             option(getString(R.string.interval_label)) { button ->
-                showEffectChoices(button, R.array.interval_options, intervals.indexOf(intervalSeconds(prefs))) { index ->
+                showChoices(button, R.array.interval_options, intervals.indexOf(intervalSeconds(prefs))) { index ->
                     prefs.edit().putInt(KEY_INTERVAL, intervals[index]).apply()
                 }
             }
         }
-        if (!prefs.getBoolean(KEY_GALLERY, false)) requestUsbPermission()
+        if (savedInstanceState?.getBoolean("focus_language") == true) {
+            restoringLanguageFocus = true
+            findViewById<Button>(R.id.advancedSettings).performClick()
+        }
+        if (savedInstanceState == null && !prefs.getBoolean(KEY_GALLERY, false)) requestUsbPermission()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean("focus_language", restoringLanguageFocus)
     }
 
     private fun requestUsbPermission() {
@@ -134,7 +162,7 @@ class MainActivity : Activity() {
     internal fun closePanel() {
         val button = opener ?: return
         opener = null
-        returnToEffects = null
+        returnToParent = null
         galleryRequest?.close()
         galleryRequest = null
         updater?.dismiss()
@@ -156,14 +184,14 @@ class MainActivity : Activity() {
             return true
         }
         if (opener != null && event.keyCode == KeyEvent.KEYCODE_DPAD_LEFT) {
-            if (event.action == KeyEvent.ACTION_UP) returnToEffects?.invoke() ?: closePanel()
+            if (event.action == KeyEvent.ACTION_UP) returnToParent?.invoke() ?: closePanel()
             return true
         }
         return super.dispatchKeyEvent(event)
     }
 
     override fun onBackPressed() {
-        if (opener != null) returnToEffects?.invoke() ?: closePanel() else super.onBackPressed()
+        if (opener != null) returnToParent?.invoke() ?: closePanel() else super.onBackPressed()
     }
 
     override fun onDestroy() {
@@ -221,21 +249,22 @@ class MainActivity : Activity() {
         slider.requestFocus()
     }
 
-    private fun showEffectChoices(button: Button, options: Int, selected: Int, save: (Int) -> Unit) {
+    private fun showChoices(button: Button, options: Int, selected: Int, save: (Int) -> Unit) {
         val parentCount = content.childCount
         for (i in 1 until parentCount) content.getChildAt(i).visibility = View.GONE
         val heading = findViewById<TextView>(R.id.submenuHeading)
+        val parentTitle = heading.text
         heading.text = button.text
-        returnToEffects = {
-            returnToEffects = null
+        returnToParent = {
+            returnToParent = null
             content.removeViews(parentCount, content.childCount - parentCount)
             for (i in 1 until parentCount) content.getChildAt(i).visibility = View.VISIBLE
-            heading.setText(R.string.effect_label)
+            heading.text = parentTitle
             button.requestFocus()
         }
         addChoices(options, selected) { index ->
             save(index)
-            returnToEffects?.invoke()
+            returnToParent?.invoke()
         }
     }
 

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">Lingua</string>
+    <string name="settings_title">Impostazioni di Screensaver Gallery</string>
+    <string name="no_images">Nessuna immagine trovata sul dispositivo USB</string>
+    <string name="interval_label">Intervallo tra le immagini</string>
+    <string name="designer_credit">Progettato da Lukasz Walaszczyk\n2026\nVersione %1$s</string>
+    <string name="effect_label">Effetti della presentazione</string>
+    <string name="photo_transition">Transizione tra immagini</string>
+    <string name="start_slideshow">Avvia il salvaschermo</string>
+    <string name="check_updates">Verifica aggiornamenti</string>
+    <string name="advanced_settings">Impostazioni avanzate</string>
+    <string name="cancel">Annulla</string>
+    <string name="brightness_value">Luminosità · %1$d%%</string>
+    <string name="checking_updates">Verifica aggiornamenti…</string>
+    <string name="image_source">Origine delle immagini</string>
+    <string name="gallery_empty">La galleria interna è vuota o non disponibile. Apri Origine delle immagini per scegliere una sorgente.</string>
+    <string name="gallery_loading">Download della galleria interna…</string>
+    <string name="gallery_failed">Galleria non disponibile. Verifica la connessione Internet e riprova.</string>
+    <string name="retry">Riprova</string>
+    <string name="play_updates">Apri Google Play per verificare gli aggiornamenti.</string>
+    <string name="no_release">Non sono disponibili aggiornamenti pubblicati.</string>
+    <string name="invalid_release">Questa versione non contiene un aggiornamento valido per l’app.</string>
+    <string name="latest">Hai già la versione più recente.</string>
+    <string name="cert_unreadable">La TV non riesce a leggere il certificato di firma. Installazione interrotta.</string>
+    <string name="cert_mismatch">Il certificato di firma non corrisponde a quello della versione ufficiale. Installazione interrotta.</string>
+    <string name="install_prompt">Installare %1$s %2$s su questa TV?</string>
+    <string name="install">Installa</string>
+    <string name="check_failed">Impossibile verificare gli aggiornamenti. Controlla la connessione Internet e riprova.</string>
+    <string name="allow_install">Nelle impostazioni della TV consenti a %1$s di installare app. Torna indietro e seleziona Verifica aggiornamenti.</string>
+    <string name="open_settings">Apri impostazioni</string>
+    <string name="install_blocked">Le impostazioni di sicurezza della TV impediscono l’installazione dell’app.</string>
+    <string name="no_handler">La TV non supporta questa azione. Puoi installare l’APK ufficiale tramite USB.</string>
+    <string name="action_blocked">Le impostazioni di sicurezza della TV impediscono questa azione.</string>
+    <string-array name="effect_options">
+        <item>Dissolvenza incrociata</item>
+        <item>Nessuna dissolvenza</item>
+    </string-array>
+    <string-array name="image_sources">
+        <item>USB</item>
+        <item>Galleria interna</item>
+    </string-array>
+    <string-array name="interval_options">
+        <item>10 secondi</item>
+        <item>30 secondi</item>
+        <item>1 minuto</item>
+        <item>2 minuti</item>
+        <item>3 minuti</item>
+        <item>5 minuti</item>
+        <item>10 minuti</item>
+        <item>30 minuti</item>
+    </string-array>
+</resources>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">Idioma</string>
+    <string name="settings_title">Definições do Screensaver Gallery</string>
+    <string name="no_images">Nenhuma imagem encontrada no USB</string>
+    <string name="interval_label">Intervalo entre imagens</string>
+    <string name="designer_credit">Criado por Lukasz Walaszczyk\n2026\nVersão %1$s</string>
+    <string name="effect_label">Efeitos da apresentação</string>
+    <string name="photo_transition">Transição entre imagens</string>
+    <string name="start_slideshow">Iniciar proteção de ecrã</string>
+    <string name="check_updates">Verificar atualizações</string>
+    <string name="advanced_settings">Definições avançadas</string>
+    <string name="cancel">Cancelar</string>
+    <string name="brightness_value">Brilho · %1$d%%</string>
+    <string name="checking_updates">A verificar atualizações…</string>
+    <string name="image_source">Origem das imagens</string>
+    <string name="gallery_empty">A galeria interna está vazia ou indisponível. Abra Origem das imagens para escolher uma fonte.</string>
+    <string name="gallery_loading">A descarregar a galeria interna…</string>
+    <string name="gallery_failed">Galeria indisponível. Verifique a ligação à internet e tente novamente.</string>
+    <string name="retry">Tentar novamente</string>
+    <string name="play_updates">Abra o Google Play para verificar atualizações.</string>
+    <string name="no_release">Não há atualizações publicadas.</string>
+    <string name="invalid_release">A versão não contém uma atualização válida para esta aplicação.</string>
+    <string name="latest">Já tem a versão mais recente.</string>
+    <string name="cert_unreadable">O televisor não conseguiu ler o certificado de assinatura. A instalação foi interrompida.</string>
+    <string name="cert_mismatch">O certificado de assinatura não corresponde ao da versão oficial. A instalação foi interrompida.</string>
+    <string name="install_prompt">Instalar %1$s %2$s neste televisor?</string>
+    <string name="install">Instalar</string>
+    <string name="check_failed">Não foi possível verificar atualizações. Verifique a ligação à internet e tente novamente.</string>
+    <string name="allow_install">Nas definições do televisor, permita que %1$s instale aplicações. Volte e selecione Verificar atualizações.</string>
+    <string name="open_settings">Abrir definições</string>
+    <string name="install_blocked">As definições de segurança do televisor impedem a instalação da aplicação.</string>
+    <string name="no_handler">O televisor não suporta esta ação. Pode instalar o APK oficial por USB.</string>
+    <string name="action_blocked">As definições de segurança do televisor impedem esta ação.</string>
+    <string-array name="effect_options">
+        <item>Dissolução cruzada</item>
+        <item>Sem transição</item>
+    </string-array>
+    <string-array name="image_sources">
+        <item>USB</item>
+        <item>Galeria interna</item>
+    </string-array>
+    <string-array name="interval_options">
+        <item>10 segundos</item>
+        <item>30 segundos</item>
+        <item>1 minuto</item>
+        <item>2 minutos</item>
+        <item>3 minutos</item>
+        <item>5 minutos</item>
+        <item>10 minutos</item>
+        <item>30 minutos</item>
+    </string-array>
+</resources>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">Sprache</string>
+    <string name="settings_title">Einstellungen für Screensaver Gallery</string>
+    <string name="no_images">Keine Bilder auf dem USB-Gerät gefunden</string>
+    <string name="interval_label">Bildwechselintervall</string>
+    <string name="designer_credit">Design von Lukasz Walaszczyk\n2026\nVersion %1$s</string>
+    <string name="effect_label">Diashow-Effekte</string>
+    <string name="photo_transition">Bildübergang</string>
+    <string name="start_slideshow">Bildschirmschoner starten</string>
+    <string name="check_updates">Nach Updates suchen</string>
+    <string name="advanced_settings">Erweiterte Einstellungen</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="brightness_value">Helligkeit · %1$d%%</string>
+    <string name="checking_updates">Suche nach Updates…</string>
+    <string name="image_source">Bildquelle</string>
+    <string name="gallery_empty">Die interne Galerie ist leer oder nicht verfügbar. Öffne Bildquelle und wähle eine Quelle.</string>
+    <string name="gallery_loading">Interne Galerie wird heruntergeladen…</string>
+    <string name="gallery_failed">Galerie nicht verfügbar. Prüfe die Internetverbindung und versuche es erneut.</string>
+    <string name="retry">Erneut versuchen</string>
+    <string name="play_updates">Öffne Google Play, um nach Updates zu suchen.</string>
+    <string name="no_release">Es ist kein veröffentlichtes Update verfügbar.</string>
+    <string name="invalid_release">Diese Version enthält kein gültiges Update für diese App.</string>
+    <string name="latest">Die neueste Version ist bereits installiert.</string>
+    <string name="cert_unreadable">Der Fernseher konnte das Signaturzertifikat nicht lesen. Die Installation wurde gestoppt.</string>
+    <string name="cert_mismatch">Das Signaturzertifikat stimmt nicht mit dem der offiziellen Version überein. Die Installation wurde gestoppt.</string>
+    <string name="install_prompt">%1$s %2$s auf diesem Fernseher installieren?</string>
+    <string name="install">Installieren</string>
+    <string name="check_failed">Die Suche nach Updates ist fehlgeschlagen. Prüfe die Internetverbindung und versuche es erneut.</string>
+    <string name="allow_install">Erlaube %1$s in den TV-Einstellungen die Installation von Apps. Kehre zurück und wähle Nach Updates suchen.</string>
+    <string name="open_settings">Einstellungen öffnen</string>
+    <string name="install_blocked">Die Sicherheitseinstellungen des Fernsehers verhindern die Installation der App.</string>
+    <string name="no_handler">Der Fernseher unterstützt diese Aktion nicht. Du kannst die offizielle APK-Datei per USB installieren.</string>
+    <string name="action_blocked">Die Sicherheitseinstellungen des Fernsehers verhindern diese Aktion.</string>
+    <string-array name="effect_options">
+        <item>Überblenden</item>
+        <item>Ohne Überblenden</item>
+    </string-array>
+    <string-array name="image_sources">
+        <item>USB</item>
+        <item>Interne Galerie</item>
+    </string-array>
+    <string-array name="interval_options">
+        <item>10 Sekunden</item>
+        <item>30 Sekunden</item>
+        <item>1 Minute</item>
+        <item>2 Minuten</item>
+        <item>3 Minuten</item>
+        <item>5 Minuten</item>
+        <item>10 Minuten</item>
+        <item>30 Minuten</item>
+    </string-array>
+</resources>

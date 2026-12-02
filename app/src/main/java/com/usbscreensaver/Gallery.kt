@@ -111,12 +111,12 @@ internal class GalleryRequest(private val activity: MainActivity, private val re
             ready()
             return
         }
-        activity.updatePrompt("Downloading Internal Gallery…")
+        activity.updatePrompt(activity.getString(R.string.gallery_loading))
         FirebaseGallery.refresh(activity, true) { success ->
             activity.runOnUiThread {
                 if (!closed) {
                     if (success) ready()
-                    else activity.updatePrompt("Gallery unavailable. Check the internet connection and try again.", "Retry") { start() }
+                    else activity.updatePrompt(activity.getString(R.string.gallery_failed), activity.getString(R.string.retry)) { start() }
                 }
             }
         }
