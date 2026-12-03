@@ -13,9 +13,9 @@
     <string name="cancel">Cancelar</string>
     <string name="brightness_value">Brillo · %1$d%%</string>
     <string name="checking_updates">Buscando actualizaciones…</string>
-    <string name="image_source">Origen de las imágenes</string>
-    <string name="gallery_empty">La galería interna está vacía o no está disponible. Abre Origen de las imágenes para elegir otra fuente.</string>
-    <string name="gallery_loading">Descargando la galería interna…</string>
+    <string name="image_source">Origen de la galería</string>
+    <string name="gallery_empty">La galería de imágenes está vacía o no está disponible. Abre Origen de la galería para elegir otra fuente.</string>
+    <string name="gallery_loading">Descargando la galería de imágenes…</string>
     <string name="gallery_failed">Galería no disponible. Comprueba la conexión a internet e inténtalo de nuevo.</string>
     <string name="retry">Reintentar</string>
     <string name="play_updates">Abre Google Play para buscar actualizaciones.</string>
@@ -38,7 +38,7 @@
     </string-array>
     <string-array name="image_sources">
         <item>USB</item>
-        <item>Galería interna</item>
+        <item>Galería de imágenes</item>
         <item>Galería de vídeos</item>
     </string-array>
     <string-array name="interval_options">

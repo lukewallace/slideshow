@@ -7,15 +7,15 @@
     <string name="designer_credit">تصميم Lukasz Walaszczyk\n2026\nالإصدار %1$s</string>
     <string name="effect_label">التأثيرات</string>
     <string name="photo_transition">الانتقال بين الصور</string>
-    <string name="start_slideshow">تشغيل شاشة التوقف الآن</string>
+    <string name="start_slideshow">تشغيل شاشة التوقف</string>
     <string name="check_updates">البحث عن تحديثات</string>
     <string name="advanced_settings">الإعدادات المتقدمة</string>
     <string name="cancel">إلغاء</string>
     <string name="brightness_value">السطوع · %1$d%%</string>
     <string name="checking_updates">جارٍ البحث عن تحديثات…</string>
-    <string name="image_source">مصدر الصور</string>
-    <string name="gallery_empty">المعرض الداخلي فارغ أو غير متاح. افتح مصدر الصور لاختيار مصدر.</string>
-    <string name="gallery_loading">جارٍ تنزيل المعرض الداخلي…</string>
+    <string name="image_source">مصدر المعرض</string>
+    <string name="gallery_empty">معرض الصور فارغ أو غير متاح. افتح مصدر المعرض لاختيار مصدر.</string>
+    <string name="gallery_loading">جارٍ تنزيل معرض الصور…</string>
     <string name="gallery_failed">المعرض غير متاح. تحقق من اتصال الإنترنت وحاول مجددًا.</string>
     <string name="retry">إعادة المحاولة</string>
     <string name="play_updates">افتح Google Play للبحث عن تحديثات.</string>
@@ -38,7 +38,7 @@
     </string-array>
     <string-array name="image_sources">
         <item>USB</item>
-        <item>المعرض الداخلي</item>
+        <item>معرض الصور</item>
         <item>معرض الفيديو</item>
     </string-array>
     <string-array name="interval_options">

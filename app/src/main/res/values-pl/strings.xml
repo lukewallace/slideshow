@@ -13,9 +13,9 @@
     <string name="cancel">Anuluj</string>
     <string name="brightness_value">Jasność · %1$d%%</string>
     <string name="checking_updates">Sprawdzanie aktualizacji…</string>
-    <string name="image_source">Źródło zdjęć</string>
-    <string name="gallery_empty">Galeria wewnętrzna jest pusta lub niedostępna. Otwórz Źródło zdjęć i wybierz źródło.</string>
-    <string name="gallery_loading">Pobieranie galerii wewnętrznej…</string>
+    <string name="image_source">Źródło galerii</string>
+    <string name="gallery_empty">Galeria zdjęć jest pusta lub niedostępna. Otwórz Źródło galerii i wybierz źródło.</string>
+    <string name="gallery_loading">Pobieranie galerii zdjęć…</string>
     <string name="gallery_failed">Galeria jest niedostępna. Sprawdź połączenie z internetem i spróbuj ponownie.</string>
     <string name="retry">Spróbuj ponownie</string>
     <string name="play_updates">Otwórz Google Play, aby sprawdzić aktualizacje.</string>
@@ -38,7 +38,7 @@
     </string-array>
     <string-array name="image_sources">
         <item>USB</item>
-        <item>Galeria wewnętrzna</item>
+        <item>Galeria zdjęć</item>
         <item>Galeria wideo</item>
     </string-array>
     <string-array name="interval_options">

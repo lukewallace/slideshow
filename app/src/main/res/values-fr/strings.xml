@@ -13,9 +13,9 @@
     <string name="cancel">Annuler</string>
     <string name="brightness_value">Luminosité · %1$d%%</string>
     <string name="checking_updates">Recherche de mises à jour…</string>
-    <string name="image_source">Source des images</string>
-    <string name="gallery_empty">La galerie interne est vide ou indisponible. Ouvrez Source des images pour choisir une source.</string>
-    <string name="gallery_loading">Téléchargement de la galerie interne…</string>
+    <string name="image_source">Source de la galerie</string>
+    <string name="gallery_empty">La galerie d’images est vide ou indisponible. Ouvrez Source de la galerie pour choisir une source.</string>
+    <string name="gallery_loading">Téléchargement de la galerie d’images…</string>
     <string name="gallery_failed">Galerie indisponible. Vérifiez la connexion Internet et réessayez.</string>
     <string name="retry">Réessayer</string>
     <string name="play_updates">Ouvrez Google Play pour rechercher des mises à jour.</string>
@@ -38,7 +38,7 @@
     </string-array>
     <string-array name="image_sources">
         <item>USB</item>
-        <item>Galerie interne</item>
+        <item>Galerie d’images</item>
         <item>Galerie vidéo</item>
     </string-array>
     <string-array name="interval_options">

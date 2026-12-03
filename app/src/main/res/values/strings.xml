@@ -18,15 +18,15 @@
     <string name="designer_credit">Designed by Lukasz Walaszczyk\n2026\nVersion %1$s</string>
     <string name="effect_label">Effects</string>
     <string name="photo_transition">Image Transition</string>
-    <string name="start_slideshow">Turn on Screensaver Now</string>
+    <string name="start_slideshow">Start Screensaver</string>
     <string name="check_updates">Check for updates</string>
     <string name="advanced_settings">Advanced settings</string>
     <string name="cancel">Cancel</string>
     <string name="brightness_value">Brightness · %1$d%%</string>
     <string name="checking_updates">Checking for updates…</string>
-    <string name="image_source">Image Source</string>
-    <string name="gallery_empty">Internal Gallery is empty or unavailable. Open Image Source to choose a source.</string>
-    <string name="gallery_loading">Downloading Internal Gallery…</string>
+    <string name="image_source">Gallery Source</string>
+    <string name="gallery_empty">Image Gallery is empty or unavailable. Open Gallery Source to choose a source.</string>
+    <string name="gallery_loading">Downloading Image Gallery…</string>
     <string name="gallery_failed">Gallery unavailable. Check the internet connection and try again.</string>
     <string name="retry">Retry</string>
     <string name="play_updates">Open Google Play to check for updates.</string>
@@ -49,7 +49,7 @@
     </string-array>
     <string-array name="image_sources">
         <item>USB</item>
-        <item>Internal Gallery</item>
+        <item>Image Gallery</item>
         <item>Video Gallery</item>
     </string-array>
     <string-array name="interval_options">

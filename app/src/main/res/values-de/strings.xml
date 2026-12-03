@@ -13,9 +13,9 @@
     <string name="cancel">Abbrechen</string>
     <string name="brightness_value">Helligkeit · %1$d%%</string>
     <string name="checking_updates">Suche nach Updates…</string>
-    <string name="image_source">Bildquelle</string>
-    <string name="gallery_empty">Die interne Galerie ist leer oder nicht verfügbar. Öffne Bildquelle und wähle eine Quelle.</string>
-    <string name="gallery_loading">Interne Galerie wird heruntergeladen…</string>
+    <string name="image_source">Galeriequelle</string>
+    <string name="gallery_empty">Die Bildergalerie ist leer oder nicht verfügbar. Öffne Galeriequelle und wähle eine Quelle.</string>
+    <string name="gallery_loading">Bildergalerie wird heruntergeladen…</string>
     <string name="gallery_failed">Galerie nicht verfügbar. Prüfe die Internetverbindung und versuche es erneut.</string>
     <string name="retry">Erneut versuchen</string>
     <string name="play_updates">Öffne Google Play, um nach Updates zu suchen.</string>
@@ -38,7 +38,7 @@
     </string-array>
     <string-array name="image_sources">
         <item>USB</item>
-        <item>Interne Galerie</item>
+        <item>Bildergalerie</item>
         <item>Videogalerie</item>
     </string-array>
     <string-array name="interval_options">
