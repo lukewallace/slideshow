@@ -267,6 +267,10 @@ class MainActivity : Activity() {
         panel.descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
         VideoLibrary.clips.forEach { clip ->
             val box = layoutInflater.inflate(R.layout.video_choice, rows, false) as android.widget.CheckBox
+            val thumbnail = getDrawable(clip.thumbnail)!!.mutate()
+            thumbnail.setBounds(0, 0, resources.getDimensionPixelSize(R.dimen.video_thumbnail_width),
+                resources.getDimensionPixelSize(R.dimen.video_thumbnail_height))
+            box.setCompoundDrawablesRelative(null, null, thumbnail, null)
             rows.addView(box)
             box.text = clip.title
             box.isChecked = VideoLibrary.checked(this, clip)

@@ -10,10 +10,10 @@ import java.util.concurrent.Executors
 import javax.net.ssl.HttpsURLConnection
 
 internal object VideoLibrary {
-    data class Clip(val id: String, val title: String, val extension: String)
+    data class Clip(val id: String, val title: String, val extension: String, val thumbnail: Int)
     val clips = listOf(
-        Clip("1kpR2uP6X0uZHwY4mpboGZbqlsjEi8Ni9", "White Cliffs", "mp4"),
-        Clip("1cK2QHPjDGlol6vTLbNUiowNvgjT_ya8t", "Coal Mine Canyon, Arizona", "mov")
+        Clip("1kpR2uP6X0uZHwY4mpboGZbqlsjEi8Ni9", "White Cliffs", "mp4", R.drawable.thumb_white_cliffs),
+        Clip("1cK2QHPjDGlol6vTLbNUiowNvgjT_ya8t", "Coal Mine Canyon, Arizona", "mov", R.drawable.thumb_coal_mine_canyon)
     )
     private val worker = Executors.newSingleThreadExecutor()
     private val main = Handler(Looper.getMainLooper())
