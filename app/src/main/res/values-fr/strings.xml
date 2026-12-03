@@ -58,4 +58,6 @@
     <string name="uninstall_unavailable">Pour désinstaller cette application, ouvrez Applications dans les paramètres du téléviseur.</string>
     <string name="video_empty">Aucune vidéo lisible dans la galerie.</string>
     <string name="video_loading">Téléchargement de la galerie vidéo…</string>
+    <string name="effects_ok">OK</string>
+    <string name="exit_app">Quitter</string>
 </resources>

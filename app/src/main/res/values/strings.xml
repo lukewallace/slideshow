@@ -14,7 +14,7 @@
     <string name="language">Language</string>
     <string name="settings_title">Screensaver Gallery Settings</string>
     <string name="no_images">No images found on USB</string>
-    <string name="interval_label">Slideshow Interval</string>
+    <string name="interval_label">Image Interval</string>
     <string name="designer_credit">Designed by Lukasz Walaszczyk\n2026\nVersion %1$s</string>
     <string name="effect_label">Effects</string>
     <string name="photo_transition">Image Transition</string>
@@ -69,4 +69,6 @@
     <string name="uninstall_unavailable">To uninstall this app, open Apps in your TV settings.</string>
     <string name="video_empty">No playable videos in Video Gallery.</string>
     <string name="video_loading">Downloading Video Gallery…</string>
+    <string name="effects_ok">Ok</string>
+    <string name="exit_app">Exit</string>
 </resources>

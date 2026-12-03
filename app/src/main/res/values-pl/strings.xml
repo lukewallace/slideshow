@@ -58,4 +58,6 @@
     <string name="uninstall_unavailable">Aby odinstalować tę aplikację, otwórz sekcję Aplikacje w ustawieniach telewizora.</string>
     <string name="video_empty">W galerii nie ma filmów, które można odtworzyć.</string>
     <string name="video_loading">Pobieranie galerii wideo…</string>
+    <string name="effects_ok">OK</string>
+    <string name="exit_app">Wyjdź</string>
 </resources>

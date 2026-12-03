@@ -61,6 +61,8 @@
                     android:layout_width="1dp"
                     android:layout_height="0dp"
                     android:layout_weight="1" />
+                <Button style="@style/MenuButton" android:id="@+id/exitButton"
+                    android:text="@string/exit_app" />
                 <TextView
                     android:id="@+id/designerCredit"
                     android:layout_width="match_parent"

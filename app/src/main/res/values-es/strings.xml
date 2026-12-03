@@ -58,4 +58,6 @@
     <string name="uninstall_unavailable">Para desinstalar esta aplicación, abre Aplicaciones en los ajustes del televisor.</string>
     <string name="video_empty">No hay vídeos que se puedan reproducir en la galería.</string>
     <string name="video_loading">Descargando la galería de vídeos…</string>
+    <string name="effects_ok">Aceptar</string>
+    <string name="exit_app">Salir</string>
 </resources>

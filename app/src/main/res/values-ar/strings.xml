@@ -58,4 +58,6 @@
     <string name="uninstall_unavailable">لإلغاء تثبيت هذا التطبيق، افتح التطبيقات في إعدادات التلفزيون.</string>
     <string name="video_empty">لا توجد مقاطع فيديو قابلة للتشغيل في المعرض.</string>
     <string name="video_loading">جارٍ تنزيل معرض الفيديو…</string>
+    <string name="effects_ok">موافق</string>
+    <string name="exit_app">خروج</string>
 </resources>

@@ -58,4 +58,6 @@
     <string name="uninstall_unavailable">Para desinstalar esta aplicação, abra Aplicações nas definições do televisor.</string>
     <string name="video_empty">Não há vídeos disponíveis para reprodução na galeria.</string>
     <string name="video_loading">A transferir a galeria de vídeos…</string>
+    <string name="effects_ok">OK</string>
+    <string name="exit_app">Sair</string>
 </resources>

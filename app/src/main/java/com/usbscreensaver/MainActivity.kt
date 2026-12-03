@@ -2,6 +2,8 @@ package com.usbscreensaver
 
 import android.app.AlertDialog
 import android.app.Activity
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.ViewGroup
@@ -100,6 +102,17 @@ class MainActivity : Activity() {
                 }
             }
         }
+        findViewById<Button>(R.id.exitButton).setOnClickListener {
+            val home = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            try {
+                startActivity(home)
+            } catch (_: ActivityNotFoundException) {
+                // Finishing still exits the menu on devices without a home intent handler.
+            } finally {
+                finishAndRemoveTask()
+            }
+        }
         findViewById<Button>(R.id.advancedSettings).setOnClickListener {
             openPanel(it as Button, R.string.advanced_settings)
             option(getString(R.string.check_updates)) {
@@ -155,6 +168,7 @@ class MainActivity : Activity() {
                 }
             }
             addBrightnessControls()
+            option(getString(R.string.effects_ok)) { closePanel() }
         }
         if (savedInstanceState?.getBoolean("focus_language") == true) {
             restoringLanguageFocus = true

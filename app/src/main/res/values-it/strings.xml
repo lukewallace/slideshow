@@ -58,4 +58,6 @@
     <string name="uninstall_unavailable">Per disinstallare questa app, apri App nelle impostazioni della TV.</string>
     <string name="video_empty">Nessun video riproducibile nella galleria.</string>
     <string name="video_loading">Download della galleria video…</string>
+    <string name="effects_ok">OK</string>
+    <string name="exit_app">Esci</string>
 </resources>
