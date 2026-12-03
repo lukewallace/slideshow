@@ -12,6 +12,7 @@ import android.widget.TextView
 import java.io.File
 
 internal class Slideshow(root: FrameLayout) {
+    private var videoSession = 0
     private val videoPlaylist = VideoPlaylist(root)
     private val prefs = root.context.getSharedPreferences(MainActivity.PREFS_NAME, Context.MODE_PRIVATE)
     private val imageView = root.findViewById<ImageView>(R.id.dreamImage)
@@ -35,10 +36,28 @@ internal class Slideshow(root: FrameLayout) {
         if (source == MainActivity.SOURCE_VIDEOS) {
             imageView.visibility = View.GONE
             noImagesLabel.visibility = View.GONE
-            val files = MediaGallery.VIDEOS.files(imageView.context)
-            videoPlaylist.start(files.map { android.net.Uri.fromFile(it) }, brightness) {
-                noImagesLabel.text = AppLanguage.wrap(imageView.context).getString(R.string.video_empty)
+            val session = ++videoSession
+            fun playSelected() {
+                if (session != videoSession) return
+                noImagesLabel.visibility = View.GONE
+                val files = VideoLibrary.selectedFiles(imageView.context)
+                videoPlaylist.start(files.map { android.net.Uri.fromFile(it) }, brightness) {
+                    noImagesLabel.text = AppLanguage.wrap(imageView.context).getString(R.string.video_empty)
+                    noImagesLabel.visibility = View.VISIBLE
+                }
+            }
+            val missing = VideoLibrary.clips.filter {
+                VideoLibrary.checked(imageView.context, it) && VideoLibrary.cached(imageView.context, it) == null
+            }
+            if (missing.isEmpty()) {
+                playSelected()
+            } else {
+                noImagesLabel.text = AppLanguage.wrap(imageView.context).getString(R.string.video_loading)
                 noImagesLabel.visibility = View.VISIBLE
+                var pending = missing.size
+                missing.forEach { clip ->
+                    VideoLibrary.prepare(imageView.context, clip) { if (--pending == 0) playSelected() }
+                }
             }
             return
         }
@@ -46,10 +65,11 @@ internal class Slideshow(root: FrameLayout) {
         loadImages(internal)
         startSlideshow()
         // A system-started dream must never initiate the first gallery download.
-        if (internal && images.isNotEmpty()) MediaGallery.PHOTOS.refresh(imageView.context)
+        if (internal && images.isNotEmpty()) FirebaseGallery.refresh(imageView.context)
     }
 
     fun stop() {
+        videoSession++
         videoPlaylist.stop()
         handler.removeCallbacks(slideRunnable)
         clearTransition()

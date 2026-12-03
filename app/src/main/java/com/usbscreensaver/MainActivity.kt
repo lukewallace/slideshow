@@ -77,7 +77,7 @@ class MainActivity : Activity() {
             when {
                 selectedSource(this) == SOURCE_VIDEOS -> startPlayback()
                 selectedSource(this) == SOURCE_USB -> startUsbPlayback()
-                MediaGallery.PHOTOS.files(this).isNotEmpty() -> startPlayback()
+                FirebaseGallery.photos(this).isNotEmpty() -> startPlayback()
                 prefs.getBoolean(KEY_DOWNLOAD_ACCEPTED, false) -> downloadForPlayback()
                 else -> askToDownload()
             }
@@ -91,8 +91,10 @@ class MainActivity : Activity() {
                     prefs.edit().putInt(KEY_SOURCE, SOURCE_USB).apply()
                     closePanel()
                     requestUsbPermission()
+                } else if (index == SOURCE_VIDEOS) {
+                    openVideoChoices()
                 } else {
-                    downloadGallery(if (index == SOURCE_VIDEOS) MediaGallery.VIDEOS else MediaGallery.PHOTOS)
+                    downloadGallery()
                 }
             }
         }
@@ -207,11 +209,10 @@ class MainActivity : Activity() {
         downloadGallery()
     }
 
-    private fun downloadGallery(gallery: MediaGallery = MediaGallery.PHOTOS) {
-        val request = GalleryRequest(this, gallery) {
+    private fun downloadGallery() {
+        val request = GalleryRequest(this) {
             val play = startAfterDownload
-            val source = if (gallery == MediaGallery.VIDEOS) SOURCE_VIDEOS else SOURCE_PHOTOS
-            prefs.edit().putInt(KEY_SOURCE, source).apply()
+            prefs.edit().putInt(KEY_SOURCE, SOURCE_PHOTOS).apply()
             closePanel()
             if (play) startPlayback()
         }
@@ -251,6 +252,53 @@ class MainActivity : Activity() {
         panel.alpha = findViewById<View>(R.id.menuPanel).alpha
     }
 
+    private fun openVideoChoices() {
+        prefs.edit().putInt(KEY_SOURCE, SOURCE_VIDEOS).apply()
+        val labels = resources.getStringArray(R.array.image_sources)
+        labels.forEachIndexed { index, label ->
+            (content.getChildAt(index + 1) as Button).text =
+                if (index == SOURCE_VIDEOS) "\u2713  $label" else label
+        }
+        val third = findViewById<ScrollView>(R.id.videoPanel)
+        val rows = findViewById<LinearLayout>(R.id.videoRows)
+        findViewById<TextView>(R.id.videoHeading).text = labels[SOURCE_VIDEOS]
+        third.alpha = panel.alpha
+        third.visibility = View.VISIBLE
+        panel.descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
+        VideoLibrary.clips.forEach { clip ->
+            val box = layoutInflater.inflate(R.layout.video_choice, rows, false) as android.widget.CheckBox
+            rows.addView(box)
+            box.text = clip.title
+            box.isChecked = VideoLibrary.checked(this, clip)
+            fun fetch() {
+                box.text = clip.title + "\n" + getString(R.string.video_loading)
+                VideoLibrary.prepare(this, clip) { ok ->
+                    if (box.isAttachedToWindow && box.isChecked) {
+                        box.text = if (ok) clip.title else clip.title + "\n" + getString(R.string.gallery_failed)
+                    }
+                }
+            }
+            box.setOnCheckedChangeListener { _, checked ->
+                VideoLibrary.select(this, clip, checked)
+                box.text = clip.title
+                if (checked) fetch()
+            }
+            if (box.isChecked && VideoLibrary.cached(this, clip) == null) fetch()
+        }
+        rows.getChildAt(0).requestFocus()
+        returnToParent = {
+            hideVideoChoices()
+            returnToParent = null
+            content.getChildAt(SOURCE_VIDEOS + 1).requestFocus()
+        }
+    }
+
+    private fun hideVideoChoices() {
+        findViewById<View>(R.id.videoPanel).visibility = View.GONE
+        findViewById<LinearLayout>(R.id.videoRows).removeAllViews()
+        panel.descendantFocusability = ViewGroup.FOCUS_AFTER_DESCENDANTS
+    }
+
     private fun clearOptions() {
         content.removeViews(1, content.childCount - 1)
         panel.scrollTo(0, 0)
@@ -266,6 +314,7 @@ class MainActivity : Activity() {
 
     internal fun closePanel() {
         val button = opener ?: return
+        hideVideoChoices()
         opener = null
         startAfterDownload = false
         returnToParent = null
