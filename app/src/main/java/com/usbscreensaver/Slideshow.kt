@@ -12,6 +12,7 @@ import android.widget.TextView
 import java.io.File
 
 internal class Slideshow(root: FrameLayout) {
+    private val videoPlaylist = VideoPlaylist(root)
     private val prefs = root.context.getSharedPreferences(MainActivity.PREFS_NAME, Context.MODE_PRIVATE)
     private val imageView = root.findViewById<ImageView>(R.id.dreamImage)
     private val incoming = root.findViewById<ImageView>(R.id.incomingImage)
@@ -30,14 +31,26 @@ internal class Slideshow(root: FrameLayout) {
         val brightness = SlideBrightness.read(prefs)
         SlideBrightness.applyTo(imageView, brightness)
         SlideBrightness.applyTo(incoming, brightness)
-        val internal = MainActivity.usesInternalGallery(imageView.context)
+        val source = MainActivity.selectedSource(imageView.context)
+        if (source == MainActivity.SOURCE_VIDEOS) {
+            imageView.visibility = View.GONE
+            noImagesLabel.visibility = View.GONE
+            val files = MediaGallery.VIDEOS.files(imageView.context)
+            videoPlaylist.start(files.map { android.net.Uri.fromFile(it) }, brightness) {
+                noImagesLabel.text = AppLanguage.wrap(imageView.context).getString(R.string.video_empty)
+                noImagesLabel.visibility = View.VISIBLE
+            }
+            return
+        }
+        val internal = source == MainActivity.SOURCE_PHOTOS
         loadImages(internal)
         startSlideshow()
         // A system-started dream must never initiate the first gallery download.
-        if (internal && images.isNotEmpty()) FirebaseGallery.refresh(imageView.context)
+        if (internal && images.isNotEmpty()) MediaGallery.PHOTOS.refresh(imageView.context)
     }
 
     fun stop() {
+        videoPlaylist.stop()
         handler.removeCallbacks(slideRunnable)
         clearTransition()
         imageView.setImageDrawable(null)

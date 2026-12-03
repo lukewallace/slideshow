@@ -39,6 +39,7 @@
     <string-array name="image_sources">
         <item>USB</item>
         <item>المعرض الداخلي</item>
+        <item>معرض الفيديو</item>
     </string-array>
     <string-array name="interval_options">
         <item>١٠ ثوانٍ</item>
@@ -55,4 +56,6 @@
     <string name="answer_no">لا</string>
     <string name="uninstall">إلغاء التثبيت</string>
     <string name="uninstall_unavailable">لإلغاء تثبيت هذا التطبيق، افتح التطبيقات في إعدادات التلفزيون.</string>
+    <string name="video_empty">لا توجد مقاطع فيديو قابلة للتشغيل في المعرض.</string>
+    <string name="video_loading">جارٍ تنزيل معرض الفيديو…</string>
 </resources>

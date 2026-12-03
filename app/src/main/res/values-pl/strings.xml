@@ -39,6 +39,7 @@
     <string-array name="image_sources">
         <item>USB</item>
         <item>Galeria wewnętrzna</item>
+        <item>Galeria wideo</item>
     </string-array>
     <string-array name="interval_options">
         <item>10 sekund</item>
@@ -55,4 +56,6 @@
     <string name="answer_no">Nie</string>
     <string name="uninstall">Odinstaluj</string>
     <string name="uninstall_unavailable">Aby odinstalować tę aplikację, otwórz sekcję Aplikacje w ustawieniach telewizora.</string>
+    <string name="video_empty">W galerii nie ma filmów, które można odtworzyć.</string>
+    <string name="video_loading">Pobieranie galerii wideo…</string>
 </resources>

@@ -39,6 +39,7 @@
     <string-array name="image_sources">
         <item>USB</item>
         <item>Interne Galerie</item>
+        <item>Videogalerie</item>
     </string-array>
     <string-array name="interval_options">
         <item>10 Sekunden</item>
@@ -55,4 +56,6 @@
     <string name="answer_no">Nein</string>
     <string name="uninstall">Deinstallieren</string>
     <string name="uninstall_unavailable">Öffne in den TV-Einstellungen den Bereich Apps, um diese App zu deinstallieren.</string>
+    <string name="video_empty">Die Videogalerie enthält keine abspielbaren Videos.</string>
+    <string name="video_loading">Videogalerie wird heruntergeladen…</string>
 </resources>

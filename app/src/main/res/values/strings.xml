@@ -50,6 +50,7 @@
     <string-array name="image_sources">
         <item>USB</item>
         <item>Internal Gallery</item>
+        <item>Video Gallery</item>
     </string-array>
     <string-array name="interval_options">
         <item>10 seconds</item>
@@ -66,4 +67,6 @@
     <string name="answer_no">No</string>
     <string name="uninstall">Uninstall</string>
     <string name="uninstall_unavailable">To uninstall this app, open Apps in your TV settings.</string>
+    <string name="video_empty">No playable videos in Video Gallery.</string>
+    <string name="video_loading">Downloading Video Gallery…</string>
 </resources>

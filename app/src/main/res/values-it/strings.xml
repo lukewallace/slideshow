@@ -39,6 +39,7 @@
     <string-array name="image_sources">
         <item>USB</item>
         <item>Galleria interna</item>
+        <item>Galleria video</item>
     </string-array>
     <string-array name="interval_options">
         <item>10 secondi</item>
@@ -55,4 +56,6 @@
     <string name="answer_no">No</string>
     <string name="uninstall">Disinstalla</string>
     <string name="uninstall_unavailable">Per disinstallare questa app, apri App nelle impostazioni della TV.</string>
+    <string name="video_empty">Nessun video riproducibile nella galleria.</string>
+    <string name="video_loading">Download della galleria video…</string>
 </resources>

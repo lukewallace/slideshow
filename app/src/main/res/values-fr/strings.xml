@@ -39,6 +39,7 @@
     <string-array name="image_sources">
         <item>USB</item>
         <item>Galerie interne</item>
+        <item>Galerie vidéo</item>
     </string-array>
     <string-array name="interval_options">
         <item>10 secondes</item>
@@ -55,4 +56,6 @@
     <string name="answer_no">Non</string>
     <string name="uninstall">Désinstaller</string>
     <string name="uninstall_unavailable">Pour désinstaller cette application, ouvrez Applications dans les paramètres du téléviseur.</string>
+    <string name="video_empty">Aucune vidéo lisible dans la galerie.</string>
+    <string name="video_loading">Téléchargement de la galerie vidéo…</string>
 </resources>

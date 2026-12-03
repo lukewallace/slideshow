@@ -41,15 +41,19 @@ class MainActivity : Activity() {
         private const val KEY_DOWNLOAD_ACCEPTED = "gallery_download_accepted"
         private const val USB_SELECTION_PERMISSION = 1
         private const val USB_PLAYBACK_PERMISSION = 2
-        const val KEY_GALLERY = "internal_gallery"
-        fun usesInternalGallery(context: Context): Boolean {
+        const val SOURCE_USB = 0
+        const val SOURCE_PHOTOS = 1
+        const val SOURCE_VIDEOS = 2
+        private const val KEY_SOURCE = "media_source"
+
+        fun selectedSource(context: Context): Int {
             val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-            if (prefs.contains(KEY_GALLERY)) return prefs.getBoolean(KEY_GALLERY, false)
-            // Older versions used USB without recording a preference until a source was chosen.
+            if (prefs.contains(KEY_SOURCE)) return prefs.getInt(KEY_SOURCE, SOURCE_USB)
             val app = context.packageManager.getPackageInfo(context.packageName, 0)
-            val freshInstall = app.firstInstallTime == app.lastUpdateTime
-            prefs.edit().putBoolean(KEY_GALLERY, freshInstall).apply()
-            return freshInstall
+            val internal = prefs.getBoolean("internal_gallery", app.firstInstallTime == app.lastUpdateTime)
+            val source = if (internal) SOURCE_PHOTOS else SOURCE_USB
+            prefs.edit().putInt(KEY_SOURCE, source).apply()
+            return source
         }
 
         const val KEY_SHUFFLE = "shuffle_enabled"
@@ -71,8 +75,9 @@ class MainActivity : Activity() {
         findViewById<Button>(R.id.startSlideshow).setOnClickListener {
             closePanel()
             when {
-                !usesInternalGallery(this) -> startUsbPlayback()
-                FirebaseGallery.photos(this).isNotEmpty() -> startPlayback()
+                selectedSource(this) == SOURCE_VIDEOS -> startPlayback()
+                selectedSource(this) == SOURCE_USB -> startUsbPlayback()
+                MediaGallery.PHOTOS.files(this).isNotEmpty() -> startPlayback()
                 prefs.getBoolean(KEY_DOWNLOAD_ACCEPTED, false) -> downloadForPlayback()
                 else -> askToDownload()
             }
@@ -81,13 +86,13 @@ class MainActivity : Activity() {
         applyMenuBrightness(SlideBrightness.read(prefs))
         findViewById<Button>(R.id.imageSource).setOnClickListener {
             openPanel(it as Button, R.string.image_source)
-            addChoices(R.array.image_sources, if (usesInternalGallery(this)) 1 else 0) { index ->
+            addChoices(R.array.image_sources, selectedSource(this)) { index ->
                 if (index == 0) {
-                    prefs.edit().putBoolean(KEY_GALLERY, false).apply()
+                    prefs.edit().putInt(KEY_SOURCE, SOURCE_USB).apply()
                     closePanel()
                     requestUsbPermission()
                 } else {
-                    downloadGallery()
+                    downloadGallery(if (index == SOURCE_VIDEOS) MediaGallery.VIDEOS else MediaGallery.PHOTOS)
                 }
             }
         }
@@ -151,7 +156,7 @@ class MainActivity : Activity() {
             restoringLanguageFocus = true
             findViewById<Button>(R.id.advancedSettings).performClick()
         }
-        usesInternalGallery(this) // Record the install default before a future app update.
+        selectedSource(this) // Record the install default before a future app update.
         playbackPending = savedInstanceState?.getBoolean("playback_pending") == true
         when {
             savedInstanceState?.getBoolean("download_for_playback") == true -> downloadForPlayback()
@@ -167,7 +172,7 @@ class MainActivity : Activity() {
                 downloadForPlayback()
             }
             .setNegativeButton(R.string.answer_no) { _, _ ->
-                prefs.edit().putBoolean(KEY_GALLERY, false).apply()
+                prefs.edit().putInt(KEY_SOURCE, SOURCE_USB).apply()
                 startUsbPlayback()
             }
             .show()
@@ -202,10 +207,11 @@ class MainActivity : Activity() {
         downloadGallery()
     }
 
-    private fun downloadGallery() {
-        val request = GalleryRequest(this) {
+    private fun downloadGallery(gallery: MediaGallery = MediaGallery.PHOTOS) {
+        val request = GalleryRequest(this, gallery) {
             val play = startAfterDownload
-            prefs.edit().putBoolean(KEY_GALLERY, true).apply()
+            val source = if (gallery == MediaGallery.VIDEOS) SOURCE_VIDEOS else SOURCE_PHOTOS
+            prefs.edit().putInt(KEY_SOURCE, source).apply()
             closePanel()
             if (play) startPlayback()
         }
