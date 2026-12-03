@@ -24,6 +24,7 @@ class MainActivity : Activity() {
     private var startAfterDownload = false
     private var playbackPending = false
     private var resumed = false
+    private lateinit var menuBackground: MenuBackground
     private var restoringLanguageFocus = false
     private lateinit var panel: ScrollView
     private lateinit var content: LinearLayout
@@ -68,6 +69,7 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        menuBackground = MenuBackground(findViewById(R.id.menuVideo), findViewById(R.id.menuPoster))
         panel = findViewById(R.id.submenuPanel)
         content = findViewById(R.id.submenuContent)
         val versionName = packageManager.getPackageInfo(packageName, 0).versionName
@@ -195,11 +197,12 @@ class MainActivity : Activity() {
     override fun onPostResume() {
         super.onPostResume()
         resumed = true
-        if (playbackPending) startPlayback()
+        if (playbackPending) startPlayback() else menuBackground.resume()
     }
 
     override fun onPause() {
         resumed = false
+        menuBackground.pause()
         super.onPause()
     }
 
@@ -246,7 +249,7 @@ class MainActivity : Activity() {
     }
 
     private fun applyMenuBrightness(percent: Int) {
-        SlideBrightness.applyTo(findViewById(R.id.menuPhoto), percent)
+        findViewById<View>(R.id.menuShade).alpha = 1f - percent / 100f
         // Keep the remote focus indicator and controls visible at low brightness.
         findViewById<View>(R.id.menuPanel).alpha = percent.coerceAtLeast(40) / 100f
         panel.alpha = findViewById<View>(R.id.menuPanel).alpha

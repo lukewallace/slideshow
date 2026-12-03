@@ -12,7 +12,6 @@ import javax.net.ssl.HttpsURLConnection
 internal object VideoLibrary {
     data class Clip(val id: String, val title: String, val extension: String, val thumbnail: Int)
     val clips = listOf(
-        Clip("1kpR2uP6X0uZHwY4mpboGZbqlsjEi8Ni9", "White Cliffs", "mp4", R.drawable.thumb_white_cliffs),
         Clip("1cK2QHPjDGlol6vTLbNUiowNvgjT_ya8t", "Coal Mine Canyon, Arizona", "mov", R.drawable.thumb_coal_mine_canyon)
     )
     private val worker = Executors.newSingleThreadExecutor()
@@ -22,19 +21,12 @@ internal object VideoLibrary {
     private fun root(context: Context) = File(context.noBackupFilesDir, "drive_videos")
     private fun target(context: Context, clip: Clip) = File(root(context), "${clip.id}.${clip.extension}")
 
-    fun cached(context: Context, clip: Clip): File? {
-        target(context, clip).takeIf { it.isFile }?.let { return it }
-        if (clip != clips.first()) return null
-        // Version 1.3.33 saved White Cliffs in a generation directory.
-        val old = context.getSharedPreferences("firebase_drive_videos", Context.MODE_PRIVATE)
-            .getString("active", null) ?: return null
-        return File(File(root(context), old), "${clip.id}.mp4").takeIf { it.isFile }
-    }
+    fun cached(context: Context, clip: Clip): File? = target(context, clip).takeIf { it.isFile }
 
     private fun prefs(context: Context) = context.getSharedPreferences("video_selection", Context.MODE_PRIVATE)
 
     fun checked(context: Context, clip: Clip): Boolean =
-        prefs(context).getBoolean(clip.id, clip == clips.first() && cached(context, clip) != null)
+        prefs(context).getBoolean(clip.id, false)
 
     fun select(context: Context, clip: Clip, checked: Boolean) {
         prefs(context).edit().putBoolean(clip.id, checked).apply()
