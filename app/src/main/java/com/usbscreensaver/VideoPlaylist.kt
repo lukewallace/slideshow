@@ -1,75 +1,95 @@
 package com.usbscreensaver
 
-import android.net.Uri
-import android.os.Build
-import android.view.Gravity
+import android.graphics.Color
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.widget.FrameLayout
-import android.widget.VideoView
+import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.datasource.okhttp.OkHttpDataSource
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import androidx.media3.ui.PlayerView
+import okhttp3.OkHttpClient
+import java.security.KeyStore
+import java.security.cert.CertificateFactory
+import javax.net.ssl.SSLContext
+import javax.net.ssl.TrustManagerFactory
+import javax.net.ssl.X509TrustManager
 
-/** Plays each clip to completion and skips clips the device cannot decode. */
+@androidx.annotation.OptIn(UnstableApi::class)
 internal class VideoPlaylist(private val root: FrameLayout) {
-    private var current: VideoView? = null
+    private var player: ExoPlayer? = null
+    private var surface: PlayerView? = null
     private var shade: View? = null
 
-    fun start(uris: List<Uri>, brightness: Int, onEmpty: () -> Unit) {
+    // Only the fixed Apple video URLs use this trust store. Keep hostname checks enabled.
+    private val videoClient by lazy {
+        val store = KeyStore.getInstance(KeyStore.getDefaultType()).apply { load(null, null) }
+        root.resources.openRawResource(R.raw.apple_root_ca).use {
+            store.setCertificateEntry("apple", CertificateFactory.getInstance("X.509").generateCertificate(it))
+        }
+        val factory = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm())
+        factory.init(store)
+        val trust = factory.trustManagers.filterIsInstance<X509TrustManager>().single()
+        val tls = SSLContext.getInstance("TLS").apply { init(null, arrayOf(trust), null) }
+        OkHttpClient.Builder().sslSocketFactory(tls.socketFactory, trust).followRedirects(false).build()
+    }
+
+    fun start(clips: List<VideoLibrary.Clip>, brightness: Int, onEmpty: () -> Unit) {
         stop()
-        val playlist = uris.toMutableList()
-        if (playlist.isEmpty()) {
+        if (clips.isEmpty()) {
             onEmpty()
             return
         }
-        val video = VideoView(root.context)
-        current = video
-        video.isFocusable = false
-        if (Build.VERSION.SDK_INT >= 26) {
-            video.setAudioFocusRequest(android.media.AudioManager.AUDIOFOCUS_NONE)
+        val source = DefaultMediaSourceFactory(OkHttpDataSource.Factory(videoClient))
+        val current = ExoPlayer.Builder(root.context).setMediaSourceFactory(source).build()
+        player = current
+        surface = PlayerView(root.context).apply {
+            useController = false
+            isFocusable = false
+            setShowBuffering(PlayerView.SHOW_BUFFERING_WHEN_PLAYING)
+            player = current
+            root.addView(this, 0, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         }
-        root.addView(video, 0, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT, Gravity.CENTER))
         shade = View(root.context).apply {
-            setBackgroundColor(android.graphics.Color.BLACK)
+            setBackgroundColor(Color.BLACK)
             alpha = 1f - brightness / 100f
             root.addView(this, 1, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         }
-        var index = 0
-        fun play() {
-            video.setVideoURI(playlist[index])
-            video.start()
-        }
-        video.setOnPreparedListener { it.setVolume(0f, 0f) }
-        video.setOnCompletionListener {
-            if (current === video) {
-                index = (index + 1) % playlist.size
-                play()
-            }
-        }
-        video.setOnErrorListener { _, _, _ ->
-            if (current === video) {
-                playlist.removeAt(index)
-                if (playlist.isEmpty()) {
-                    stop()
-                    onEmpty()
-                } else {
-                    index %= playlist.size
-                    video.post { if (current === video) play() }
+        current.volume = 0f
+        current.repeatMode = Player.REPEAT_MODE_ALL
+        current.addListener(object : Player.Listener {
+            override fun onPlayerError(error: PlaybackException) {
+                root.post {
+                    if (player !== current) return@post
+                    val failed = current.currentMediaItemIndex
+                    current.removeMediaItem(failed)
+                    if (current.mediaItemCount == 0) {
+                        stop()
+                        onEmpty()
+                    } else {
+                        current.seekToDefaultPosition(failed % current.mediaItemCount)
+                        current.prepare()
+                        current.play()
+                    }
                 }
             }
-            true
-        }
-        play()
+        })
+        current.setMediaItems(clips.map { MediaItem.fromUri(it.url) })
+        current.prepare()
+        current.play()
     }
 
     fun stop() {
-        current?.let { video ->
-            current = null
-            video.setOnPreparedListener(null)
-            video.setOnCompletionListener(null)
-            video.setOnErrorListener(null)
-            video.stopPlayback()
-            root.removeView(video)
-        }
-        shade?.let { root.removeView(it) }
+        surface?.player = null
+        player?.release()
+        player = null
+        surface?.let(root::removeView)
+        surface = null
+        shade?.let(root::removeView)
         shade = null
     }
 }

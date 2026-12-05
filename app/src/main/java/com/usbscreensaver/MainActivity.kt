@@ -291,20 +291,9 @@ class MainActivity : Activity() {
             rows.addView(box)
             box.text = clip.title
             box.isChecked = VideoLibrary.checked(this, clip)
-            fun fetch() {
-                box.text = clip.title + "\n" + getString(R.string.video_loading)
-                VideoLibrary.prepare(this, clip) { ok ->
-                    if (box.isAttachedToWindow && box.isChecked) {
-                        box.text = if (ok) clip.title else clip.title + "\n" + getString(R.string.gallery_failed)
-                    }
-                }
-            }
             box.setOnCheckedChangeListener { _, checked ->
                 VideoLibrary.select(this, clip, checked)
-                box.text = clip.title
-                if (checked) fetch()
             }
-            if (box.isChecked && VideoLibrary.cached(this, clip) == null) fetch()
         }
         rows.getChildAt(0).requestFocus()
         returnToParent = {
