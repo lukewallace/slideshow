@@ -1,24 +1,22 @@
 package com.usbscreensaver
 
-import android.graphics.Matrix
-import android.graphics.SurfaceTexture
 import android.media.MediaPlayer
-import android.view.Surface
+import android.view.SurfaceHolder
 import android.view.View
-import android.view.TextureView
+import android.view.SurfaceView
 
-internal class MenuBackground(private val view: TextureView, private val poster: View) : TextureView.SurfaceTextureListener {
+internal class MenuBackground(private val view: SurfaceView, private val poster: View) : SurfaceHolder.Callback {
     private var active = false
     private var player: MediaPlayer? = null
 
     init {
         poster.visibility = View.VISIBLE
-        view.surfaceTextureListener = this
+        view.holder.addCallback(this)
     }
 
     fun resume() {
         active = true
-        view.surfaceTexture?.let { start(it) }
+        if (view.holder.surface.isValid) start(view.holder)
     }
 
     fun pause() {
@@ -26,13 +24,12 @@ internal class MenuBackground(private val view: TextureView, private val poster:
         release()
     }
 
-    private fun start(texture: SurfaceTexture) {
+    private fun start(holder: SurfaceHolder) {
         if (!active || player != null) return
         val media = MediaPlayer()
         player = media
         try {
-            val surface = Surface(texture)
-            try { media.setSurface(surface) } finally { surface.release() }
+            media.setDisplay(holder)
             view.resources.openRawResourceFd(R.raw.white_cliffs).use { clip ->
                 media.setDataSource(clip.fileDescriptor, clip.startOffset, clip.length)
             }
@@ -40,7 +37,7 @@ internal class MenuBackground(private val view: TextureView, private val poster:
             media.isLooping = true
             media.setOnPreparedListener {
                 if (player === it) {
-                    crop()
+                    it.setVideoScalingMode(MediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING)
                     it.start()
                 }
             }
@@ -60,16 +57,6 @@ internal class MenuBackground(private val view: TextureView, private val poster:
         }
     }
 
-    private fun crop() {
-        val width = view.width.toFloat()
-        val height = view.height.toFloat()
-        if (width <= 0 || height <= 0) return
-        val ratio = (16f / 9f) / (width / height)
-        view.setTransform(Matrix().apply {
-            setScale(maxOf(1f, ratio), maxOf(1f, 1f / ratio), width / 2, height / 2)
-        })
-    }
-
     private fun release() {
         val current = player
         player = null
@@ -77,11 +64,9 @@ internal class MenuBackground(private val view: TextureView, private val poster:
         poster.visibility = View.VISIBLE
     }
 
-    override fun onSurfaceTextureAvailable(surface: SurfaceTexture, width: Int, height: Int) = start(surface)
-    override fun onSurfaceTextureSizeChanged(surface: SurfaceTexture, width: Int, height: Int) = crop()
-    override fun onSurfaceTextureDestroyed(surface: SurfaceTexture): Boolean {
-        release()
-        return true
-    }
-    override fun onSurfaceTextureUpdated(surface: SurfaceTexture) {}
+    override fun surfaceCreated(holder: SurfaceHolder) = start(holder)
+
+    override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {}
+
+    override fun surfaceDestroyed(holder: SurfaceHolder) = release()
 }
