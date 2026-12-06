@@ -138,7 +138,7 @@ internal class Slideshow(root: FrameLayout) {
     }
 
     private fun displayBitmap(bitmap: Bitmap) {
-        if (imageView.drawable == null || !MainActivity.crossfadeEnabled(prefs)) {
+        if (imageView.drawable == null) {
             imageView.setImageBitmap(bitmap)
             return
         }

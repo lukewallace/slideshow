@@ -16,16 +16,16 @@ class SlideshowActivity : Activity() {
         slideshow = Slideshow(findViewById(R.id.dreamRoot))
     }
 
-    override fun onStart() {
-        super.onStart()
+    override fun onResume() {
+        super.onResume()
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         slideshow.start()
     }
 
-    override fun onStop() {
+    override fun onPause() {
         window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         slideshow.stop()
-        super.onStop()
+        super.onPause()
     }
 }
 

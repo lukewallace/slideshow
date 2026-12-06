@@ -39,8 +39,6 @@ class MainActivity : Activity() {
     companion object {
         const val PREFS_NAME = "usb_screensaver_prefs"
         const val KEY_INTERVAL = "slide_interval"
-        const val KEY_CROSSFADE = "crossfade_enabled"
-        fun crossfadeEnabled(prefs: SharedPreferences) = prefs.getBoolean(KEY_CROSSFADE, true)
         private const val KEY_DOWNLOAD_ACCEPTED = "gallery_download_accepted"
         private const val USB_SELECTION_PERMISSION = 1
         private const val USB_PLAYBACK_PERMISSION = 2
@@ -162,11 +160,6 @@ class MainActivity : Activity() {
                     prefs.edit().putInt(KEY_INTERVAL, intervals[index]).apply()
                 }
             }.requestFocus()
-            option(getString(R.string.photo_transition)) { button ->
-                showChoices(button, R.array.effect_options, if (crossfadeEnabled(prefs)) 0 else 1) { index ->
-                    prefs.edit().putBoolean(KEY_CROSSFADE, index == 0).apply()
-                }
-            }
             addBrightnessControls()
             option(getString(R.string.effects_ok)) { closePanel() }
         }
@@ -211,7 +204,10 @@ class MainActivity : Activity() {
     override fun onPostResume() {
         super.onPostResume()
         resumed = true
-        if (playbackPending) startPlayback() else menuBackground.resume()
+        if (playbackPending) startPlayback() else {
+            applyMenuBrightness(SlideBrightness.read(prefs))
+            menuBackground.resume()
+        }
     }
 
     override fun onPause() {
