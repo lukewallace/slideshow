@@ -35,7 +35,16 @@ internal object VideoLibrary {
             R.drawable.thumb_i003_c015)
     )
 
-    private fun prefs(context: Context) = context.getSharedPreferences("video_selection", Context.MODE_PRIVATE)
+    private fun prefs(context: Context): android.content.SharedPreferences {
+        val prefs = context.getSharedPreferences("video_selection", Context.MODE_PRIVATE)
+        // Older versions saved only toggled rows. Preserve the entire old checklist if customized.
+        if (prefs.all.isEmpty()) {
+            val editor = prefs.edit()
+            clips.take(5).forEach { editor.putBoolean(it.id, true) }
+            editor.apply()
+        }
+        return prefs
+    }
 
     fun checked(context: Context, clip: Clip) = prefs(context).getBoolean(clip.id, false)
 

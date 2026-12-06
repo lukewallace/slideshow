@@ -23,7 +23,6 @@ class MainActivity : Activity() {
     }
 
     private var screensaverPrompt: AlertDialog? = null
-    private var downloadPrompt: AlertDialog? = null
     private var startAfterDownload = false
     private var playbackPending = false
     private var resumed = false
@@ -40,7 +39,6 @@ class MainActivity : Activity() {
     companion object {
         const val PREFS_NAME = "usb_screensaver_prefs"
         const val KEY_INTERVAL = "slide_interval"
-        private const val KEY_DOWNLOAD_ACCEPTED = "gallery_download_accepted"
         private const val USB_SELECTION_PERMISSION = 1
         private const val USB_PLAYBACK_PERMISSION = 2
         const val SOURCE_USB = 0
@@ -51,9 +49,11 @@ class MainActivity : Activity() {
         fun selectedSource(context: Context): Int {
             val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             if (prefs.contains(KEY_SOURCE)) return prefs.getInt(KEY_SOURCE, SOURCE_USB)
-            val app = context.packageManager.getPackageInfo(context.packageName, 0)
-            val internal = prefs.getBoolean("internal_gallery", app.firstInstallTime == app.lastUpdateTime)
-            val source = if (internal) SOURCE_PHOTOS else SOURCE_USB
+            val source = when {
+                !prefs.contains("internal_gallery") -> SOURCE_VIDEOS
+                prefs.getBoolean("internal_gallery", false) -> SOURCE_PHOTOS
+                else -> SOURCE_USB
+            }
             prefs.edit().putInt(KEY_SOURCE, source).apply()
             return source
         }
@@ -74,15 +74,15 @@ class MainActivity : Activity() {
         panel = findViewById(R.id.submenuPanel)
         content = findViewById(R.id.submenuContent)
         val versionName = packageManager.getPackageInfo(packageName, 0).versionName
-        findViewById<TextView>(R.id.designerCredit).text = getString(R.string.designer_credit, versionName)
+        findViewById<TextView>(R.id.designerCredit).text =
+            getString(R.string.app_name) + "\n" + getString(R.string.designer_credit, versionName)
         findViewById<Button>(R.id.startSlideshow).setOnClickListener {
             closePanel()
             when {
                 selectedSource(this) == SOURCE_VIDEOS -> startPlayback()
                 selectedSource(this) == SOURCE_USB -> startUsbPlayback()
                 FirebaseGallery.photos(this).isNotEmpty() -> startPlayback()
-                prefs.getBoolean(KEY_DOWNLOAD_ACCEPTED, false) -> downloadForPlayback()
-                else -> askToDownload()
+                else -> downloadForPlayback()
             }
         }
 
@@ -170,24 +170,7 @@ class MainActivity : Activity() {
         }
         selectedSource(this) // Record the install default before a future app update.
         playbackPending = savedInstanceState?.getBoolean("playback_pending") == true
-        when {
-            savedInstanceState?.getBoolean("download_for_playback") == true -> downloadForPlayback()
-            savedInstanceState?.getBoolean("download_prompt") == true -> askToDownload()
-        }
-    }
-
-    private fun askToDownload() {
-        downloadPrompt = AlertDialog.Builder(this)
-            .setMessage(R.string.download_gallery_question)
-            .setPositiveButton(R.string.answer_yes) { _, _ ->
-                prefs.edit().putBoolean(KEY_DOWNLOAD_ACCEPTED, true).apply()
-                downloadForPlayback()
-            }
-            .setNegativeButton(R.string.answer_no) { _, _ ->
-                prefs.edit().putInt(KEY_SOURCE, SOURCE_USB).apply()
-                startUsbPlayback()
-            }
-            .show()
+        if (savedInstanceState?.getBoolean("download_for_playback") == true) downloadForPlayback()
     }
 
     private fun startUsbPlayback() {
@@ -208,7 +191,7 @@ class MainActivity : Activity() {
         if (playbackPending) startPlayback() else {
             applyMenuBrightness(SlideBrightness.read(prefs))
             menuBackground.resume()
-            if (downloadPrompt?.isShowing != true && !startAfterDownload) checkDefaultScreensaver()
+            if (!startAfterDownload) checkDefaultScreensaver()
         }
     }
 
@@ -282,7 +265,6 @@ class MainActivity : Activity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putBoolean("download_for_playback", startAfterDownload)
-        outState.putBoolean("download_prompt", downloadPrompt?.isShowing == true)
         outState.putBoolean("playback_pending", playbackPending)
         outState.putBoolean("focus_language", restoringLanguageFocus)
     }
@@ -403,7 +385,6 @@ class MainActivity : Activity() {
 
     override fun onDestroy() {
         screensaverPrompt?.dismiss()
-        downloadPrompt?.dismiss()
         galleryRequest?.close()
         galleryRequest = null
         updater?.dismiss()

@@ -53,7 +53,6 @@
         <item>10 minuti</item>
         <item>30 minuti</item>
     </string-array>
-    <string name="download_gallery_question">Vuoi scaricare le immagini della galleria?</string>
     <string name="answer_yes">Sì</string>
     <string name="answer_no">No</string>
     <string name="uninstall">Disinstalla</string>

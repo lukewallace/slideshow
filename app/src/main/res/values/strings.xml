@@ -64,7 +64,6 @@
         <item>10 minutes</item>
         <item>30 minutes</item>
     </string-array>
-    <string name="download_gallery_question">Would you like to download gallery images?</string>
     <string name="answer_yes">Yes</string>
     <string name="answer_no">No</string>
     <string name="uninstall">Uninstall</string>
