@@ -15,7 +15,7 @@
     <string name="settings_title">Screensaver Gallery Settings</string>
     <string name="no_images">No images found on USB</string>
     <string name="interval_label">Image Interval</string>
-    <string name="designer_credit">Designed by Lukasz Walaszczyk\n2026\nVersion %1$s</string>
+    <string name="designer_credit">Designed by Lukasz Walaszczyk\nVersion %1$s</string>
     <string name="effect_label">Effects</string>
     <string name="photo_transition">Image Transition</string>
     <string name="start_slideshow">Start Screensaver</string>

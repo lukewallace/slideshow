@@ -4,7 +4,7 @@
     <string name="settings_title">Definições do Screensaver Gallery</string>
     <string name="no_images">Nenhuma imagem encontrada no USB</string>
     <string name="interval_label">Intervalo entre imagens</string>
-    <string name="designer_credit">Criado por Lukasz Walaszczyk\n2026\nVersão %1$s</string>
+    <string name="designer_credit">Criado por Lukasz Walaszczyk\nVersão %1$s</string>
     <string name="effect_label">Efeitos</string>
     <string name="photo_transition">Transição entre imagens</string>
     <string name="start_slideshow">Iniciar proteção de ecrã</string>

@@ -4,7 +4,7 @@
     <string name="settings_title">Ustawienia Screensaver Gallery</string>
     <string name="no_images">Nie znaleziono zdjęć na nośniku USB</string>
     <string name="interval_label">Czas wyświetlania zdjęcia</string>
-    <string name="designer_credit">Projekt: Lukasz Walaszczyk\n2026\nWersja %1$s</string>
+    <string name="designer_credit">Projekt: Lukasz Walaszczyk\nWersja %1$s</string>
     <string name="effect_label">Efekty</string>
     <string name="photo_transition">Przejście między zdjęciami</string>
     <string name="start_slideshow">Uruchom wygaszacz ekranu</string>
