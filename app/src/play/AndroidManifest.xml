@@ -1,1 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"></manifest>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The TV menu handles remote Back presses to navigate nested panels. -->
+    <application android:enableOnBackInvokedCallback="false" />
+</manifest>
