@@ -73,6 +73,14 @@ class MainActivity : Activity() {
         menuBackground = MenuBackground(findViewById(R.id.menuVideo), findViewById(R.id.menuPoster))
         panel = findViewById(R.id.submenuPanel)
         content = findViewById(R.id.submenuContent)
+        // Match the source heading's wrapping on narrow screens and at larger font sizes.
+        val headingSpace = findViewById<TextView>(R.id.galleryHeadingSpace)
+        findViewById<TextView>(R.id.submenuHeading).addOnLayoutChangeListener { _, left, _, right, _, _, _, _, _ ->
+            val width = right - left
+            if (width > 0 && headingSpace.layoutParams.width != width) {
+                headingSpace.layoutParams = headingSpace.layoutParams.apply { this.width = width }
+            }
+        }
         val versionName = packageManager.getPackageInfo(packageName, 0).versionName
         findViewById<TextView>(R.id.designerCredit).text =
             getString(R.string.app_name) + "\n" + getString(R.string.designer_credit, versionName)

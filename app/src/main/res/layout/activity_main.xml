@@ -41,8 +41,12 @@
                 android:paddingRight="20dp"
                 android:paddingTop="16dp"
                 android:paddingBottom="16dp">
+                <TextView style="@style/SubmenuHeading"
+                    android:id="@+id/galleryHeadingSpace"
+                    android:text="@string/image_source"
+                    android:visibility="invisible"
+                    android:importantForAccessibility="no" />
                 <Button style="@style/MenuButton" android:id="@+id/startSlideshow"
-                    android:layout_marginTop="@dimen/menu_button_height"
                     android:text="@string/start_slideshow" />
                 <Button style="@style/MenuButton" android:id="@+id/imageSource"
                     android:text="@string/image_source" />
@@ -76,14 +80,8 @@
                 android:layout_height="wrap_content"
                 android:padding="16dp"
                 android:orientation="vertical">
-                <TextView
-                    android:id="@+id/submenuHeading"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"
-                    android:textColor="#FFFFFF"
-                    android:textSize="20sp"
-                    android:textStyle="bold" />
+                <TextView style="@style/SubmenuHeading"
+                    android:id="@+id/submenuHeading" />
             </LinearLayout>
         </ScrollView>
         <ScrollView
