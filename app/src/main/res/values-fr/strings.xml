@@ -9,7 +9,9 @@
     <string name="photo_transition">Transition entre les images</string>
     <string name="start_slideshow">Lancer l’économiseur d’écran</string>
     <string name="check_updates">Rechercher des mises à jour</string>
-    <string name="advanced_settings">Paramètres avancés</string>
+    <string name="settings_label">Paramètres</string>
+    <string name="choose_screensaver">Ouvrir les paramètres du téléviseur pour choisir Screensaver Gallery comme économiseur d’écran ?</string>
+    <string name="open_tv_settings">Ouvrir les paramètres TV</string>
     <string name="cancel">Annuler</string>
     <string name="brightness_value">Luminosité · %1$d%%</string>
     <string name="checking_updates">Recherche de mises à jour…</string>

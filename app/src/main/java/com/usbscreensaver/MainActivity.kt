@@ -22,6 +22,7 @@ class MainActivity : Activity() {
         super.attachBaseContext(AppLanguage.wrap(base))
     }
 
+    private var screensaverPrompt: AlertDialog? = null
     private var downloadPrompt: AlertDialog? = null
     private var startAfterDownload = false
     private var playbackPending = false
@@ -111,8 +112,18 @@ class MainActivity : Activity() {
                 finishAndRemoveTask()
             }
         }
-        findViewById<Button>(R.id.advancedSettings).setOnClickListener {
-            openPanel(it as Button, R.string.advanced_settings)
+        findViewById<Button>(R.id.settingsButton).setOnClickListener {
+            openPanel(it as Button, R.string.settings_label)
+            option(getString(R.string.effect_label)) { effects ->
+                openSubmenu(effects)
+                option(getString(R.string.interval_label)) { button ->
+                    showChoices(button, R.array.interval_options, intervals.indexOf(intervalSeconds(prefs))) { index ->
+                        prefs.edit().putInt(KEY_INTERVAL, intervals[index]).apply()
+                    }
+                }.requestFocus()
+                addBrightnessControls()
+                option(getString(R.string.effects_ok)) { returnToParent?.invoke() }
+            }.requestFocus()
             option(getString(R.string.check_updates)) {
                 findViewById<TextView>(R.id.submenuHeading).setText(R.string.check_updates)
                 if (BuildConfig.PLAY_DISTRIBUTION) {
@@ -126,7 +137,7 @@ class MainActivity : Activity() {
                 updater = check
                 updatePrompt(getString(R.string.checking_updates))
                 check.check()
-            }.requestFocus()
+            }
             val language = option(getString(R.string.language)) { button ->
                 val selected = AppLanguage.selected(this)
                 showChoices(button, R.array.language_names, selected) { index ->
@@ -153,19 +164,9 @@ class MainActivity : Activity() {
             }
         }
 
-        findViewById<Button>(R.id.effectButton).setOnClickListener {
-            openPanel(it as Button, R.string.effect_label)
-            option(getString(R.string.interval_label)) { button ->
-                showChoices(button, R.array.interval_options, intervals.indexOf(intervalSeconds(prefs))) { index ->
-                    prefs.edit().putInt(KEY_INTERVAL, intervals[index]).apply()
-                }
-            }.requestFocus()
-            addBrightnessControls()
-            option(getString(R.string.effects_ok)) { closePanel() }
-        }
         if (savedInstanceState?.getBoolean("focus_language") == true) {
             restoringLanguageFocus = true
-            findViewById<Button>(R.id.advancedSettings).performClick()
+            findViewById<Button>(R.id.settingsButton).performClick()
         }
         selectedSource(this) // Record the install default before a future app update.
         playbackPending = savedInstanceState?.getBoolean("playback_pending") == true
@@ -207,7 +208,52 @@ class MainActivity : Activity() {
         if (playbackPending) startPlayback() else {
             applyMenuBrightness(SlideBrightness.read(prefs))
             menuBackground.resume()
+            if (downloadPrompt?.isShowing != true && !startAfterDownload) checkDefaultScreensaver()
         }
+    }
+
+    private fun checkDefaultScreensaver() {
+        val key = "screensaver_setup_version"
+        if (prefs.getInt(key, 0) == BuildConfig.VERSION_CODE || screensaverPrompt?.isShowing == true) return
+        fun checked() = prefs.edit().putInt(key, BuildConfig.VERSION_CODE).apply()
+        val selected = try {
+            val resolver = contentResolver
+            val configured = android.provider.Settings.Secure.getString(resolver, "screensaver_components")
+                ?.substringBefore(',')?.trim()?.takeIf { it.isNotEmpty() }
+                ?: android.provider.Settings.Secure.getString(resolver, "screensaver_default_component")
+            configured?.let { android.content.ComponentName.unflattenFromString(it) } ==
+                android.content.ComponentName(this, UsbDreamService::class.java) &&
+                android.provider.Settings.Secure.getInt(resolver, "screensaver_enabled", 1) != 0
+        } catch (_: SecurityException) {
+            false // Some TVs only expose the current choice inside system settings.
+        }
+        if (selected) {
+            checked()
+            return
+        }
+        screensaverPrompt = AlertDialog.Builder(this)
+            .setMessage(R.string.choose_screensaver)
+            .setPositiveButton(R.string.open_tv_settings) { _, _ ->
+                checked()
+                openScreensaverSettings()
+            }
+            .setNegativeButton(R.string.cancel) { _, _ -> checked() }
+            .setOnCancelListener { checked() }
+            .show()
+    }
+
+    private fun openScreensaverSettings() {
+        for (action in listOf(android.provider.Settings.ACTION_DREAM_SETTINGS, android.provider.Settings.ACTION_SETTINGS)) {
+            try {
+                startActivity(Intent(action))
+                return
+            } catch (_: ActivityNotFoundException) {
+                continue
+            } catch (_: SecurityException) {
+                continue
+            }
+        }
+        android.widget.Toast.makeText(this, R.string.choose_screensaver, android.widget.Toast.LENGTH_LONG).show()
     }
 
     override fun onPause() {
@@ -356,6 +402,7 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
+        screensaverPrompt?.dismiss()
         downloadPrompt?.dismiss()
         galleryRequest?.close()
         galleryRequest = null
@@ -410,19 +457,25 @@ class MainActivity : Activity() {
         })
     }
 
-    private fun showChoices(button: Button, options: Int, selected: Int, save: (Int) -> Unit) {
+    private fun openSubmenu(button: Button) {
         val parentCount = content.childCount
-        for (i in 1 until parentCount) content.getChildAt(i).visibility = View.GONE
+        val previous = returnToParent
+        val visible = (1 until parentCount).map(content::getChildAt).filter { it.visibility == View.VISIBLE }
+        visible.forEach { it.visibility = View.GONE }
         val heading = findViewById<TextView>(R.id.submenuHeading)
         val parentTitle = heading.text
         heading.text = button.text
         returnToParent = {
-            returnToParent = null
+            returnToParent = previous
             content.removeViews(parentCount, content.childCount - parentCount)
-            for (i in 1 until parentCount) content.getChildAt(i).visibility = View.VISIBLE
+            visible.forEach { it.visibility = View.VISIBLE }
             heading.text = parentTitle
             button.requestFocus()
         }
+    }
+
+    private fun showChoices(button: Button, options: Int, selected: Int, save: (Int) -> Unit) {
+        openSubmenu(button)
         addChoices(options, selected) { index ->
             save(index)
             returnToParent?.invoke()

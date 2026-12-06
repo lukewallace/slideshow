@@ -20,7 +20,9 @@
     <string name="photo_transition">Image Transition</string>
     <string name="start_slideshow">Start Screensaver</string>
     <string name="check_updates">Check for updates</string>
-    <string name="advanced_settings">Advanced settings</string>
+    <string name="settings_label">Settings</string>
+    <string name="choose_screensaver">Open TV settings to choose Screensaver Gallery as your screensaver?</string>
+    <string name="open_tv_settings">Open TV settings</string>
     <string name="cancel">Cancel</string>
     <string name="brightness_value">Brightness · %1$d%%</string>
     <string name="checking_updates">Checking for updates…</string>

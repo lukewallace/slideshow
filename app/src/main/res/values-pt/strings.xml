@@ -9,7 +9,9 @@
     <string name="photo_transition">Transição entre imagens</string>
     <string name="start_slideshow">Iniciar proteção de ecrã</string>
     <string name="check_updates">Verificar atualizações</string>
-    <string name="advanced_settings">Definições avançadas</string>
+    <string name="settings_label">Definições</string>
+    <string name="choose_screensaver">Abrir as definições da TV para escolher Screensaver Gallery como proteção de ecrã?</string>
+    <string name="open_tv_settings">Abrir definições da TV</string>
     <string name="cancel">Cancelar</string>
     <string name="brightness_value">Brilho · %1$d%%</string>
     <string name="checking_updates">A verificar atualizações…</string>

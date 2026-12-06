@@ -9,7 +9,9 @@
     <string name="photo_transition">Transición entre imágenes</string>
     <string name="start_slideshow">Iniciar salvapantallas</string>
     <string name="check_updates">Buscar actualizaciones</string>
-    <string name="advanced_settings">Ajustes avanzados</string>
+    <string name="settings_label">Ajustes</string>
+    <string name="choose_screensaver">¿Abrir los ajustes del televisor para elegir Screensaver Gallery como salvapantallas?</string>
+    <string name="open_tv_settings">Abrir ajustes del televisor</string>
     <string name="cancel">Cancelar</string>
     <string name="brightness_value">Brillo · %1$d%%</string>
     <string name="checking_updates">Buscando actualizaciones…</string>
