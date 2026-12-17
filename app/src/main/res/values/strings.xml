@@ -72,4 +72,7 @@
     <string name="video_loading">Downloading Video Gallery…</string>
     <string name="effects_ok">Ok</string>
     <string name="exit_app">Exit</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="privacy_online">View online</string>
+    <string name="privacy_policy_url" translatable="false">https://sites.google.com/view/tvscreenshow/screensaver-gallery-privacy-policy</string>
 </resources>

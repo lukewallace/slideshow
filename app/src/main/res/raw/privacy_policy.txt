@@ -1,0 +1,29 @@
+Effective 11 December 2026
+
+Screensaver Gallery is an Android TV and Google TV app developed by Lukasz Walaszczyk. This policy explains what happens to your photos, settings and connection information when you use the app. You can use the screensaver without creating an account.
+
+Your USB photos
+
+When you choose USB, Screensaver Gallery uses Android’s photo or storage permission to find and display images from a connected drive. It reads the images on your TV and does not upload them to the developer or the gallery providers. You can withdraw permission in the TV’s app settings or disconnect the drive.
+
+Online images and videos
+
+Image Gallery downloads a photo collection from Google’s Cloud Storage for Firebase and stores it on the TV for playback. Video Gallery streams selected videos from Apple’s media servers. These HTTPS requests reveal your IP address, the requested file and connection details to the service delivering it. The provider may keep service or security logs under its own privacy policy.
+
+App updates
+
+Google Play manages updates for the Play edition. If you use the GitHub edition and check for updates, the app contacts GitHub over HTTPS to check the release and download it if you choose. GitHub receives the connection information needed to serve that request.
+
+Settings and deletion
+
+Your gallery selection, chosen videos, language, brightness and image interval are stored on your TV. To remove saved preferences and downloaded gallery files, clear the app’s storage in Android TV settings or uninstall it. Your original USB photos stay on your drive. The app does not display ads or use advertising trackers.
+
+Privacy questions
+
+For privacy questions or deletion requests, email screensaver-gallery@googlegroups.com. This is a Google Group, so members may receive your message. Please leave out private photos and sensitive details. Support messages include your email address and the contents you send. They are used to answer and follow up on your request.
+
+Service providers
+
+Google Privacy Policy: https://policies.google.com/privacy
+Apple Privacy Policy: https://www.apple.com/legal/privacy/
+GitHub General Privacy Statement: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement

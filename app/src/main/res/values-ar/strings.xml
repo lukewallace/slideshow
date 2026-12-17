@@ -61,4 +61,6 @@
     <string name="video_loading">جارٍ تنزيل معرض الفيديو…</string>
     <string name="effects_ok">موافق</string>
     <string name="exit_app">خروج</string>
+    <string name="privacy_policy">سياسة الخصوصية</string>
+    <string name="privacy_online">عرض على الإنترنت</string>
 </resources>

@@ -61,4 +61,6 @@
     <string name="video_loading">Videogalerie wird heruntergeladen…</string>
     <string name="effects_ok">OK</string>
     <string name="exit_app">Beenden</string>
+    <string name="privacy_policy">Datenschutzerklärung</string>
+    <string name="privacy_online">Online ansehen</string>
 </resources>

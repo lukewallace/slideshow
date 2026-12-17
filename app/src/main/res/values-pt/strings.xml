@@ -61,4 +61,6 @@
     <string name="video_loading">A transferir a galeria de vídeos…</string>
     <string name="effects_ok">OK</string>
     <string name="exit_app">Sair</string>
+    <string name="privacy_policy">Política de privacidade</string>
+    <string name="privacy_online">Ver online</string>
 </resources>

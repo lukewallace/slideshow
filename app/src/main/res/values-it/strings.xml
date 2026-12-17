@@ -61,4 +61,6 @@
     <string name="video_loading">Download della galleria video…</string>
     <string name="effects_ok">OK</string>
     <string name="exit_app">Esci</string>
+    <string name="privacy_policy">Informativa sulla privacy</string>
+    <string name="privacy_online">Visualizza online</string>
 </resources>

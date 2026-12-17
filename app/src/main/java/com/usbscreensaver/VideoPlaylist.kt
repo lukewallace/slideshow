@@ -9,6 +9,7 @@ import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.okhttp.OkHttpDataSource
+import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.ui.PlayerView
@@ -45,7 +46,21 @@ internal class VideoPlaylist(private val root: FrameLayout) {
             return
         }
         val source = DefaultMediaSourceFactory(OkHttpDataSource.Factory(videoClient))
-        val current = ExoPlayer.Builder(root.context).setMediaSourceFactory(source).build()
+        // These are fixed-quality video files. Buffer by playback time so a high-bitrate
+        // clip can build up enough playable video even after reaching the byte target.
+        val loadControl = DefaultLoadControl.Builder()
+            .setBufferDurationsMs(
+                /* minBufferMs = */ 60_000,
+                /* maxBufferMs = */ 90_000,
+                /* bufferForPlaybackMs = */ 3_000,
+                /* bufferForPlaybackAfterRebufferMs = */ 8_000
+            )
+            .setPrioritizeTimeOverSizeThresholds(true)
+            .build()
+        val current = ExoPlayer.Builder(root.context)
+            .setMediaSourceFactory(source)
+            .setLoadControl(loadControl)
+            .build()
         player = current
         surface = PlayerView(root.context).apply {
             useController = false

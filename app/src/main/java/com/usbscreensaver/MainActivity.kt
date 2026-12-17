@@ -156,6 +156,7 @@ class MainActivity : Activity() {
                     }
                 }
             }
+            option(getString(R.string.privacy_policy)) { showPrivacyPolicy() }
             option(getString(R.string.uninstall)) {
                 val uri = android.net.Uri.fromParts("package", packageName, null)
                 try {
@@ -179,6 +180,33 @@ class MainActivity : Activity() {
         selectedSource(this) // Record the install default before a future app update.
         playbackPending = savedInstanceState?.getBoolean("playback_pending") == true
         if (savedInstanceState?.getBoolean("download_for_playback") == true) downloadForPlayback()
+    }
+
+    private fun showPrivacyPolicy() {
+        val url = getString(R.string.privacy_policy_url)
+        val policy = TextView(this).apply {
+            text = resources.openRawResource(R.raw.privacy_policy).bufferedReader().use { it.readText().trim() }
+            val padding = (24 * resources.displayMetrics.density).toInt()
+            setPadding(padding, padding / 2, padding, padding / 2)
+        }
+        val scroll = ScrollView(this).apply {
+            isFocusable = true
+            addView(policy)
+        }
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.privacy_policy)
+            .setView(scroll)
+            .setPositiveButton(android.R.string.ok, null)
+            .setNeutralButton(R.string.privacy_online, null)
+            .show()
+        scroll.requestFocus()
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
+            try {
+                startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)))
+            } catch (_: ActivityNotFoundException) {
+                android.widget.Toast.makeText(this, url, android.widget.Toast.LENGTH_LONG).show()
+            }
+        }
     }
 
     private fun startUsbPlayback() {
